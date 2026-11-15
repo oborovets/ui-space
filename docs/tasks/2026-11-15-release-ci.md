@@ -1,6 +1,6 @@
 # Release plumbing and CI
 
-**Status:** in development
+**Status:** done
 **Request:** Set up coordinated versioning for @org/ui and @org/ui-rhf, CI checks on every PR (incl. Storybook a11y), and cut 0.1.0 for both packages.
 
 ---
@@ -19,3 +19,7 @@
 - 0.1.0 cut: both CHANGELOGs → `# @org/<name>` / `## 0.1.0`.
 - Deviations: `.changeset/README.md` written from memory (node_modules read denied) — reviewed, fine.
 - Node 24: install + frozen re-run, tsc, lint, format, build, check:package, build-storybook pass; probe `@org/ui: minor` → both 0.2.0. `check:stories` not run locally (no Chromium, by user choice) — CI only.
+
+## 2026-11-15 — Done
+- Acceptance criteria met except local `check:stories` / gate probe (CI only, user choice).
+- Commits: d99d0d3 (setup), 6963dc9 (0.1.0) on `chore/release-ci`; local tags `@org/ui@0.1.0`, `@org/ui-rhf@0.1.0` on 6963dc9.
