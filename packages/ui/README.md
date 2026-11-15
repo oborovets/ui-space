@@ -47,6 +47,20 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
   Popover,
   PopoverAnchor,
   PopoverContent,
@@ -258,6 +272,31 @@ selection survives re-fetches, and `selectRowLabel` (stable reference) for row-s
 `toolbar` render prop receives `{ selectedRows, selectedRowIds, clearSelection }`; `selectedRows` only contains
 loaded rows, while `selectedRowIds` also spans other server pages.
 
+**Row actions.** Add a display column with a labelled icon button and a `DropdownMenu`:
+
+```tsx
+h.display({
+  id: 'actions',
+  enableHiding: false,
+  header: () => <span className="sr-only">Actions</span>,
+  meta: { align: 'end', cellClassName: 'w-12' },
+  cell: ({ row }) => (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="ghost" size="icon-sm" aria-label={`Actions for ${row.original.name}`}>
+          <EllipsisIcon />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuItem>View details</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  ),
+});
+```
+
+The Columns control is a dropdown menu with a checkbox item per hideable column.
+
 **Labels.** `labels` overrides any of the English strings (`search`, `columns`, `selectAll`, `pageInfo`,
 `selectedCount`, `noResults`, …); the function labels receive numbers, e.g. `pageInfo: (page, count) => …`.
 
@@ -283,6 +322,34 @@ string `label`, or `value`) plus `keywords`. Options with a non-string `label` n
 For async search pass `shouldFilter={false}`, update `options` from `onInputChange` and set
 `loading`; keep the selected option in `options` so its label stays visible. A controlled
 `value=""` shows the placeholder.
+
+### DropdownMenu
+
+```tsx
+<DropdownMenu>
+  <DropdownMenuTrigger asChild>
+    <Button variant="outline">Open menu</Button>
+  </DropdownMenuTrigger>
+  <DropdownMenuContent align="end">
+    <DropdownMenuLabel>My account</DropdownMenuLabel>
+    <DropdownMenuItem onSelect={save}>Save</DropdownMenuItem>
+    <DropdownMenuSeparator />
+    <DropdownMenuItem variant="destructive">Log out</DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>
+```
+
+Parts: `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuContent`, `DropdownMenuGroup`,
+`DropdownMenuLabel`, `DropdownMenuItem` (`inset`, `variant: 'default' | 'destructive'`),
+`DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup`, `DropdownMenuRadioItem`,
+`DropdownMenuSeparator`, `DropdownMenuShortcut`, `DropdownMenuSub`, `DropdownMenuSubTrigger`,
+`DropdownMenuSubContent`.
+
+- Menus are for actions and options, not navigation trees. Icon-only triggers need `aria-label`.
+- Selecting an item closes the menu; call `onSelect={(e) => e.preventDefault()}` to keep it open
+  (useful for checkbox items).
+- For links use `<DropdownMenuItem asChild><a href="...">...</a></DropdownMenuItem>`.
+- To open a dialog from an item, see "Opening a dialog from a menu item" under ConfirmDialog.
 
 ### Popover
 

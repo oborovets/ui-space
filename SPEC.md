@@ -110,6 +110,7 @@ Form controls (TextField, Textarea, Select, Autocomplete, Checkbox, RadioGroup, 
 - Scrollable regions without focusable content need a keyboard-focusable labelled container (Table `scrollLabel`).
 - Loading uses `aria-busy` and blocks interaction.
 - Never nest interactive elements (Chip uses sibling buttons).
+- Menus (`DropdownMenu`) are for actions/options, not navigation trees; icon-only menu triggers need `aria-label` (row actions: include the row name).
 - Every dialog has a `DialogTitle` (visually hidden if needed); destructive or irreversible confirmations use `ConfirmDialog` (`role="alertdialog"`).
 - Tooltips are supplementary: no essential info only in a tooltip, icon-only triggers still need `aria-label`. Popover content (`role="dialog"`) needs `aria-label`/`aria-labelledby`.
 

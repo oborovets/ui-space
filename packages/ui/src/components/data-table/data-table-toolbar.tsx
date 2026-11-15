@@ -2,9 +2,15 @@ import type { Column, ReactTable, RowData } from '@tanstack/react-table';
 import { SearchIcon, Settings2Icon } from 'lucide-react';
 import type * as React from 'react';
 
-import { Popover, PopoverContent, PopoverTrigger } from '../../primitives/popover';
 import { Button } from '../button';
-import { Checkbox } from '../checkbox';
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '../dropdown-menu';
 import { TextField } from '../text-field';
 
 import type { DataTableFeatures } from './data-table-features';
@@ -50,30 +56,34 @@ export function DataTableToolbar<TData extends RowData>({
         />
       ) : null}
       {enableColumnVisibility ? (
-        <Popover>
-          <PopoverTrigger asChild>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
             <Button variant="outline" size="sm" startIcon={<Settings2Icon />}>
               {labels.columns}
             </Button>
-          </PopoverTrigger>
-          <PopoverContent align="end" className="w-52 p-2">
-            <div role="group" aria-label={labels.toggleColumns} className="grid gap-2">
-              {table
-                .getAllLeafColumns()
-                .filter((column) => column.getCanHide())
-                .map((column) => (
-                  <Checkbox
-                    key={column.id}
-                    label={columnLabel(column)}
-                    checked={column.getIsVisible()}
-                    onCheckedChange={(value) => {
-                      column.toggleVisibility(value === true);
-                    }}
-                  />
-                ))}
-            </div>
-          </PopoverContent>
-        </Popover>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="w-52">
+            <DropdownMenuLabel>{labels.toggleColumns}</DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            {table
+              .getAllLeafColumns()
+              .filter((column) => column.getCanHide())
+              .map((column) => (
+                <DropdownMenuCheckboxItem
+                  key={column.id}
+                  checked={column.getIsVisible()}
+                  onCheckedChange={(value) => {
+                    column.toggleVisibility(value);
+                  }}
+                  onSelect={(event) => {
+                    event.preventDefault();
+                  }}
+                >
+                  {columnLabel(column)}
+                </DropdownMenuCheckboxItem>
+              ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
       ) : null}
       {children === undefined || children === null ? null : (
         <div className="ml-auto flex items-center gap-2">{children}</div>

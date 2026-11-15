@@ -1,7 +1,7 @@
 # Tasks
 
 <!-- one line per task, newest on top -->
-- [ ] 2026-11-15 Wave 2 overlays — in development (step 3)
+- [x] 2026-11-15 Wave 2 overlays — done
 - [x] 2026-11-15 Table + DataTable — done
 - [x] 2026-11-15 Release plumbing and CI — done
 - [x] 2026-11-15 Track CLAUDE.md + .claude/, document registry workaround — done

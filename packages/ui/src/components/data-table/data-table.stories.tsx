@@ -1,7 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useEffect, useState } from 'react';
+import { EllipsisIcon } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { Button } from '../button';
+import { ConfirmDialog } from '../confirm-dialog';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '../dropdown-menu';
 
 import { DataTable } from './data-table';
 import { createDataTableColumnHelper } from './data-table-features';
@@ -171,6 +180,107 @@ export const BulkActions: Story = {
             Delete ({selectedRowIds.length})
           </Button>
         )}
+      />
+    );
+  },
+};
+
+function PaymentActions({
+  payment,
+  onDelete,
+}: {
+  payment: Payment;
+  onDelete: () => Promise<void>;
+}) {
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const [confirmOpen, setConfirmOpen] = useState(false);
+
+  return (
+    <>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button
+            ref={triggerRef}
+            variant="ghost"
+            size="icon-sm"
+            aria-label={`Actions for ${payment.name}`}
+          >
+            <EllipsisIcon />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+          <DropdownMenuItem>View details</DropdownMenuItem>
+          <DropdownMenuItem
+            onSelect={() => {
+              void navigator.clipboard.writeText(payment.id).catch(() => undefined);
+            }}
+          >
+            Copy ID
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem
+            variant="destructive"
+            onSelect={() => {
+              setConfirmOpen(true);
+            }}
+          >
+            Delete
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <ConfirmDialog
+        open={confirmOpen}
+        onOpenChange={setConfirmOpen}
+        variant="destructive"
+        title={`Delete ${payment.name}?`}
+        description="This payment will be removed."
+        confirmLabel="Delete"
+        onCloseAutoFocus={(event) => {
+          event.preventDefault();
+          triggerRef.current?.focus();
+        }}
+        onConfirm={onDelete}
+      />
+    </>
+  );
+}
+
+export const RowActions: Story = {
+  render: function Render() {
+    const [data, setData] = useState(payments);
+    const rowColumns = useMemo(
+      () =>
+        h.columns([
+          ...columns,
+          h.display({
+            id: 'actions',
+            enableHiding: false,
+            header: () => <span className="sr-only">Actions</span>,
+            meta: { align: 'end', cellClassName: 'w-12' },
+            cell: ({ row }) => (
+              <PaymentActions
+                payment={row.original}
+                onDelete={async () => {
+                  await new Promise<void>((resolve) => {
+                    setTimeout(resolve, 600);
+                  });
+                  // After the row is removed focus falls to body: acceptable for a story.
+                  setData((current) => current.filter((item) => item.id !== row.original.id));
+                }}
+              />
+            ),
+          }),
+        ]),
+      [],
+    );
+
+    return (
+      <DataTable
+        columns={rowColumns}
+        data={data}
+        getRowId={(row) => row.id}
+        caption="Payments"
+        enableColumnVisibility
       />
     );
   },
