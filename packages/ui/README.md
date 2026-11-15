@@ -41,6 +41,14 @@ import {
   RadioGroup,
   Select,
   Switch,
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow,
   Textarea,
   TextField,
 } from '@org/ui';
@@ -133,6 +141,39 @@ directions.
 ```tsx
 <Switch label="Newsletter" size="sm" checked={on} onCheckedChange={setOn} />
 ```
+
+### Table
+
+Composable parts: `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`,
+`TableCaption`.
+
+```tsx
+<Table density="compact" striped stickyHeader scrollLabel="Invoices" className="max-h-72">
+  <TableCaption>Recent invoices</TableCaption>
+  <TableHeader>
+    <TableRow>
+      <TableHead>Invoice</TableHead>
+      <TableHead>Status</TableHead>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow>
+      <TableCell>INV-001</TableCell>
+      <TableCell>Paid</TableCell>
+    </TableRow>
+  </TableBody>
+</Table>
+```
+
+- `density`: `'default'` or `'compact'` (row height and cell padding).
+- `striped`: zebra stripes on body rows.
+- `stickyHeader`: the header sticks to the top of the scroll container; give the container a max height with
+  `className="max-h-…"`.
+- `scrollLabel`: accessible name for the scroll container. When set, it becomes a focusable labelled region so
+  keyboard users can scroll it. Set it for tables that scroll (wide tables, `stickyHeader` with a max height).
+- Every table needs a `TableCaption` or an `aria-label`. `TableHead` defaults to `scope="col"`; use
+  `scope="row"` for row headers.
+- `className` targets the scroll container; `tableClassName` targets the `<table>` (unlike shadcn).
 
 ### Autocomplete
 

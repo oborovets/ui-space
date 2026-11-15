@@ -67,6 +67,7 @@ packages/ui-rhf/
 - Primitives use relative imports (`../lib/cn`), have `"use client"` removed, and are formatted with Prettier.
   Only lint-required or documented local edits are allowed (note them under the header).
 - Primitives are internal and never exported from `index.ts`.
+- Compound components with public parts (e.g. Table) wrap each primitive part in `components/<name>/`; primitives are still never re-exported directly.
 - `components/` wraps primitives into the public, field-aware API.
 
 ## 5. Component API rules
@@ -104,6 +105,7 @@ Form controls (TextField, Textarea, Select, Autocomplete, Checkbox, RadioGroup, 
 - Visible focus ring (`focus-visible:ring-[3px]`).
 - Controls have an accessible name (label, `aria-label` or `aria-labelledby`).
 - No axe violations: `pnpm check:stories` renders every story in headless Chromium (Vitest browser mode via `@storybook/addon-vitest`) and fails on any violation (`a11y.test = 'error'`). It is a smoke check of stories, not a unit-test suite: do not add `*.test.ts` files. Opting a story out (`a11y.test: 'todo'`/`'off'`) needs a comment with the reason.
+- Scrollable regions without focusable content need a keyboard-focusable labelled container (Table `scrollLabel`).
 - Loading uses `aria-busy` and blocks interaction.
 - Never nest interactive elements (Chip uses sibling buttons).
 

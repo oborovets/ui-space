@@ -12,6 +12,26 @@ export { Select } from './components/select';
 export type { SelectOption, SelectOptionGroup, SelectProps } from './components/select';
 export { Switch } from './components/switch';
 export type { SwitchProps } from './components/switch';
+export {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from './components/table';
+export type {
+  TableBodyProps,
+  TableCaptionProps,
+  TableCellProps,
+  TableFooterProps,
+  TableHeadProps,
+  TableHeaderProps,
+  TableProps,
+  TableRowProps,
+} from './components/table';
 export { Textarea } from './components/textarea';
 export type { TextareaProps } from './components/textarea';
 export { TextField } from './components/text-field';
