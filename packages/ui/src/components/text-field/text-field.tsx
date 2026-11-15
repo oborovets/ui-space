@@ -40,17 +40,17 @@ function TextField({
     <div
       data-slot="text-field"
       data-disabled={disabled ? 'true' : undefined}
-      className={cn('grid gap-2', disabled && 'opacity-50', className)}
+      className={cn('grid gap-2', className)}
     >
       {label ? (
-        <FieldLabel htmlFor={controlId} required={required}>
+        <FieldLabel htmlFor={controlId} required={required} disabled={disabled}>
           {label}
         </FieldLabel>
       ) : null}
       <div
         data-slot="text-field-box"
         className={cn(
-          'flex h-9 w-full items-center gap-2 rounded-md border border-input px-3 shadow-xs transition-[color,box-shadow] focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50 has-[[aria-invalid=true]]:border-destructive has-[[aria-invalid=true]]:ring-destructive/20 dark:bg-input/30 dark:has-[[aria-invalid=true]]:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*="size-"])]:size-4 [&_svg:not([class*="text-"])]:text-muted-foreground',
+          'flex h-9 w-full items-center gap-2 rounded-md border border-input px-3 shadow-xs transition-[color,box-shadow] focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50 has-[[aria-invalid=true]]:border-destructive has-[[aria-invalid=true]]:ring-destructive/20 has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-50 dark:bg-input/30 dark:has-[[aria-invalid=true]]:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*="size-"])]:size-4 [&_svg:not([class*="text-"])]:text-muted-foreground',
           inputClassName,
         )}
       >
@@ -62,7 +62,7 @@ function TextField({
           disabled={disabled}
           aria-invalid={error || undefined}
           aria-describedby={describedBy || undefined}
-          className="h-full min-w-0 flex-1 rounded-none border-0 bg-transparent px-0 shadow-none focus-visible:ring-0 dark:bg-transparent"
+          className="h-full min-w-0 flex-1 rounded-none border-0 bg-transparent px-0 shadow-none focus-visible:ring-0 disabled:opacity-100 dark:bg-transparent"
           {...props}
         />
         {endAdornment}

@@ -55,7 +55,7 @@ export const Required: Story = {
 };
 
 export const Disabled: Story = {
-  args: { disabled: true, defaultValue: 'pro' },
+  args: { disabled: true, defaultValue: 'pro', helperText: 'Plan changes are locked.' },
 };
 
 export const DisabledOption: Story = {

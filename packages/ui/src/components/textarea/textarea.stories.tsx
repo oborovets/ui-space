@@ -35,7 +35,13 @@ export const Required: Story = {
 };
 
 export const Disabled: Story = {
-  args: { disabled: true, defaultValue: 'Read-only content' },
+  args: {
+    disabled: true,
+    defaultValue: 'Read-only content',
+    helperText: 'This field is disabled.',
+    showCount: true,
+    maxLength: 200,
+  },
 };
 
 export const WithCounter: Story = {

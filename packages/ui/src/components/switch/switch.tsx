@@ -37,7 +37,7 @@ function Switch({
     <div
       data-slot="switch-field"
       data-disabled={disabled ? 'true' : undefined}
-      className={cn('flex items-start gap-2', disabled && 'opacity-50', className)}
+      className={cn('flex items-start gap-2', className)}
     >
       <SwitchRoot
         id={controlId}
@@ -46,7 +46,7 @@ function Switch({
         disabled={disabled}
         aria-invalid={error || undefined}
         aria-describedby={describedBy || undefined}
-        className={cn('disabled:opacity-100', switchClassName)}
+        className={switchClassName}
         {...props}
       />
       <div className={cn('grid gap-1', size === 'default' && 'pt-0.5')}>

@@ -51,7 +51,7 @@ export const Error: Story = {
 };
 
 export const Disabled: Story = {
-  args: { disabled: true, defaultValue: 'apple' },
+  args: { disabled: true, defaultValue: 'apple', helperText: 'This field is disabled.' },
 };
 
 export const ControlledWithReset: Story = {

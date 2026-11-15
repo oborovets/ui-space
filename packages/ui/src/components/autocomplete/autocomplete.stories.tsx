@@ -50,7 +50,7 @@ export const Required: Story = {
 };
 
 export const Disabled: Story = {
-  args: { disabled: true, defaultValue: 'ua' },
+  args: { disabled: true, defaultValue: 'ua', helperText: 'This field is disabled.' },
 };
 
 export const DisabledOption: Story = {

@@ -30,13 +30,13 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-function FullMenu({ defaultOpen }: { defaultOpen?: boolean }) {
+function FullMenu({ defaultOpen, modal }: { defaultOpen?: boolean; modal?: boolean }) {
   const [showStatus, setShowStatus] = useState(true);
   const [showPanel, setShowPanel] = useState(false);
   const [position, setPosition] = useState('bottom');
 
   return (
-    <DropdownMenu defaultOpen={defaultOpen}>
+    <DropdownMenu defaultOpen={defaultOpen} modal={modal}>
       <DropdownMenuTrigger asChild>
         <Button variant="outline">Open menu</Button>
       </DropdownMenuTrigger>
@@ -99,7 +99,8 @@ export const Open: Story = {
   tags: ['!autodocs'],
   decorators: tallDecorator,
   render: function Render() {
-    return <FullMenu defaultOpen />;
+    // modal={false}: a modal menu aria-hides #storybook-root (Radix hideOthers) while the trigger inside stays focusable. Focus is trapped in the menu at runtime, but axe's static snapshot flags aria-hidden-focus (role="menu" isn't recognised as a modal). Non-modal keeps the open menu content fully axe-checked. Default/WithDialog keep the real modal behaviour.
+    return <FullMenu defaultOpen modal={false} />;
   },
 };
 
@@ -151,6 +152,7 @@ export const Dark: Story = {
   globals: { theme: 'dark' },
   decorators: tallDecorator,
   render: function Render() {
-    return <FullMenu defaultOpen />;
+    // modal={false}: a modal menu aria-hides #storybook-root (Radix hideOthers) while the trigger inside stays focusable. Focus is trapped in the menu at runtime, but axe's static snapshot flags aria-hidden-focus (role="menu" isn't recognised as a modal). Non-modal keeps the open menu content fully axe-checked. Default/WithDialog keep the real modal behaviour.
+    return <FullMenu defaultOpen modal={false} />;
   },
 };

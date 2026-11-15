@@ -60,7 +60,7 @@ export const Error: Story = {
 };
 
 export const Disabled: Story = {
-  args: { disabled: true, defaultChecked: true },
+  args: { disabled: true, defaultChecked: true, helperText: 'This option is locked.' },
 };
 
 export const Controlled: Story = {

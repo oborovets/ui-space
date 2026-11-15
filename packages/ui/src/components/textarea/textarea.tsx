@@ -60,10 +60,10 @@ function Textarea({
     <div
       data-slot="textarea-field"
       data-disabled={disabled ? 'true' : undefined}
-      className={cn('grid gap-2', disabled && 'opacity-50', className)}
+      className={cn('grid gap-2', className)}
     >
       {label ? (
-        <FieldLabel htmlFor={controlId} required={required}>
+        <FieldLabel htmlFor={controlId} required={required} disabled={disabled}>
           {label}
         </FieldLabel>
       ) : null}

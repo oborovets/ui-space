@@ -66,10 +66,10 @@ function RadioGroup({
     <div
       data-slot="radio-group-field"
       data-disabled={disabled ? 'true' : undefined}
-      className={cn('grid gap-2', disabled && 'opacity-50', className)}
+      className={cn('grid gap-2', className)}
     >
       {label ? (
-        <FieldGroupLabel id={labelId} required={required}>
+        <FieldGroupLabel id={labelId} required={required} disabled={disabled}>
           {label}
         </FieldGroupLabel>
       ) : null}
@@ -111,12 +111,11 @@ function RadioGroup({
                 aria-describedby={hasDescription ? descId : undefined}
                 className={cn(
                   'mt-px group-aria-invalid/radio-group:border-destructive',
-                  disabled && 'disabled:opacity-100',
                   itemClassName,
                 )}
               />
               <div className="grid gap-1">
-                <FieldLabel htmlFor={itemId} disabled={option.disabled}>
+                <FieldLabel htmlFor={itemId} disabled={disabled === true || option.disabled}>
                   {option.label}
                 </FieldLabel>
                 <FieldHelperText id={descId}>{option.description}</FieldHelperText>

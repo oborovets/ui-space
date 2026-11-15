@@ -121,6 +121,7 @@ Form controls (TextField, Textarea, Select, Autocomplete, Checkbox, RadioGroup, 
 - Dark mode via the `.dark` class (`@custom-variant dark`).
 - Merge classes with `cn` (clsx + tailwind-merge); consumer `className` comes last.
 - Unchecked boundaries of checkbox/radio/switch use `border-muted-foreground` (3:1).
+- Disabled fields dim the label and control only (opacity-50 on the label and on the control/its box, never on the field wrapper, and never twice); helper, error and counter text keep full contrast. Dimmed labels must stay associated with the disabled control (htmlFor, or aria-labelledby from a disabled/aria-disabled group) so axe treats them as inactive.
 - `styles.css` contains tokens, `@theme inline` and `@source "./"`; no `@import "tailwindcss"` and no global base styles.
 
 ## 9. Server / client

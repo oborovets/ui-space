@@ -167,10 +167,10 @@ function Autocomplete({
     <div
       data-slot="autocomplete-field"
       data-disabled={disabled ? 'true' : undefined}
-      className={cn('grid gap-2', disabled && 'opacity-50', className)}
+      className={cn('grid gap-2', className)}
     >
       {label ? (
-        <FieldLabel id={labelId} htmlFor={controlId} required={required}>
+        <FieldLabel id={labelId} htmlFor={controlId} required={required} disabled={disabled}>
           {label}
         </FieldLabel>
       ) : null}

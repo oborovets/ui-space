@@ -39,7 +39,7 @@ function Checkbox({
     <div
       data-slot="checkbox-field"
       data-disabled={disabled ? 'true' : undefined}
-      className={cn('flex items-start gap-2', disabled && 'opacity-50', className)}
+      className={cn('flex items-start gap-2', className)}
     >
       <CheckboxRoot
         id={controlId}
@@ -47,7 +47,7 @@ function Checkbox({
         disabled={disabled}
         aria-invalid={error || undefined}
         aria-describedby={describedBy || undefined}
-        className={cn('mt-px disabled:opacity-100', checkboxClassName)}
+        className={cn('mt-px', checkboxClassName)}
         {...props}
       />
       <div className="grid gap-1">

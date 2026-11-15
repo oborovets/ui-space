@@ -1,6 +1,7 @@
 # Tasks
 
 <!-- one line per task, newest on top -->
+- [x] 2026-11-15 Fix a11y violations from check:stories — done
 - [x] 2026-11-15 Wave 2 overlays — done
 - [x] 2026-11-15 Table + DataTable — done
 - [x] 2026-11-15 Release plumbing and CI — done

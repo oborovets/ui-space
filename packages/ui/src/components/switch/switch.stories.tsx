@@ -37,7 +37,7 @@ export const Required: Story = {
 };
 
 export const Disabled: Story = {
-  args: { disabled: true, defaultChecked: true },
+  args: { disabled: true, defaultChecked: true, helperText: 'Managed by your organization.' },
 };
 
 export const Controlled: Story = {
