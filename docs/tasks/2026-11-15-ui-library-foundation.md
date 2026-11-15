@@ -26,3 +26,7 @@
 - Indeterminate checkbox was unfilled (only `data-[state=checked]` styled) → added `data-[state=indeterminate]` fill to `primitives/checkbox.tsx`.
 - Browser check in Storybook: stories render (light/dark), label click focuses input, error → `aria-invalid` + `aria-describedby`, loading Button disabled + `aria-busy`, Select keyboard open/select, Checkbox Space toggle, controlled Select reset shows placeholder, NativeForm submits `email/fruit/terms`.
 - Not verified: `dist/` contents (reads denied), a11y addon panel per story (automated axe run blocked).
+
+## 2026-11-15 — Done
+- Acceptance criteria met except: dist contents and per-story a11y panel not verified by main session (see above).
+- Commit: 34ed78b on `feat/ui-library-foundation`.
