@@ -18,6 +18,13 @@ export type {
   DataTableSortingState,
   DataTableToolbarContext,
 } from './components/data-table';
+export { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from './components/popover';
+export type {
+  PopoverAnchorProps,
+  PopoverContentProps,
+  PopoverProps,
+  PopoverTriggerProps,
+} from './components/popover';
 export { RadioGroup } from './components/radio-group';
 export type { RadioGroupOption, RadioGroupProps } from './components/radio-group';
 export { Select } from './components/select';
@@ -48,3 +55,10 @@ export { Textarea } from './components/textarea';
 export type { TextareaProps } from './components/textarea';
 export { TextField } from './components/text-field';
 export type { TextFieldProps } from './components/text-field';
+export { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './components/tooltip';
+export type {
+  TooltipContentProps,
+  TooltipProps,
+  TooltipProviderProps,
+  TooltipTriggerProps,
+} from './components/tooltip';

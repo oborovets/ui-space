@@ -38,6 +38,10 @@ import {
   Button,
   Checkbox,
   Chip,
+  Popover,
+  PopoverAnchor,
+  PopoverContent,
+  PopoverTrigger,
   RadioGroup,
   Select,
   Switch,
@@ -51,6 +55,10 @@ import {
   TableRow,
   Textarea,
   TextField,
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
 } from '@org/ui';
 ```
 
@@ -266,6 +274,48 @@ string `label`, or `value`) plus `keywords`. Options with a non-string `label` n
 For async search pass `shouldFilter={false}`, update `options` from `onInputChange` and set
 `loading`; keep the selected option in `options` so its label stays visible. A controlled
 `value=""` shows the placeholder.
+
+### Popover
+
+```tsx
+<Popover>
+  <PopoverTrigger asChild>
+    <Button variant="outline">Dimensions</Button>
+  </PopoverTrigger>
+  <PopoverContent aria-labelledby="dims-title" align="start" side="bottom">
+    <h2 id="dims-title">Dimensions</h2>
+    ...
+  </PopoverContent>
+</Popover>
+```
+
+`PopoverContent` renders `role="dialog"`: always label it with `aria-label` or `aria-labelledby`
+(e.g. a heading inside). Position it with `align` (`start | center | end`) and `side`. Use
+`PopoverAnchor` to anchor the content to another element than the trigger. `className` and `ref`
+on `PopoverContent` target the portalled content element.
+
+### Tooltip
+
+```tsx
+<Tooltip>
+  <TooltipTrigger asChild>
+    <Button size="icon" variant="outline" aria-label="Add to library">
+      <PlusIcon />
+    </Button>
+  </TooltipTrigger>
+  <TooltipContent>Add to library</TooltipContent>
+</Tooltip>
+```
+
+Works standalone, no provider needed. Optionally wrap an app root or a toolbar in
+`TooltipProvider` to share the open delay (`delayDuration`, default 300 ms).
+
+Caveats:
+
+- Tooltips are supplementary: never the only place for essential information.
+- Icon-only buttons still need `aria-label` (the tooltip then acts as a description).
+- Tooltips do not appear on touch devices.
+- Do not put tooltips on disabled controls (they receive no pointer events); explain in visible text instead.
 
 ## Native forms
 

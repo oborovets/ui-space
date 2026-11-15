@@ -87,6 +87,7 @@ packages/ui-rhf/
 - Boolean props have no `is` prefix (`loading`, `error`, `selected`).
 - Variants use `cva`; export `<name>Variants` only when useful to consumers.
 - Every part carries a `data-slot` attribute.
+- Overlay parts (Popover, Tooltip, Dialog, DropdownMenu): root parts render no DOM. `className`/`ref` on a `*Content` part target the portalled content element (the portal renders no DOM). Overlay parts are thin wrappers of primitive parts and keep upstream prop names and defaults.
 
 ## 6. Field pattern
 
@@ -109,6 +110,7 @@ Form controls (TextField, Textarea, Select, Autocomplete, Checkbox, RadioGroup, 
 - Scrollable regions without focusable content need a keyboard-focusable labelled container (Table `scrollLabel`).
 - Loading uses `aria-busy` and blocks interaction.
 - Never nest interactive elements (Chip uses sibling buttons).
+- Tooltips are supplementary: no essential info only in a tooltip, icon-only triggers still need `aria-label`. Popover content (`role="dialog"`) needs `aria-label`/`aria-labelledby`.
 
 ## 8. Styling and theming
 
@@ -146,7 +148,7 @@ Form controls (TextField, Textarea, Select, Autocomplete, Checkbox, RadioGroup, 
 
 ## 12. Future
 
-- Public Popover; Autocomplete multi-select and option groups; others as needed.
+- Tooltip convenience prop, PopoverHeader/Title/Description; Autocomplete multi-select and option groups; others as needed.
 - DataTable: per-column filters, shift-range selection, column pinning/resizing.
 
 ## 13. `@org/ui-rhf`
