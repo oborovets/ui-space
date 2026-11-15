@@ -4,7 +4,7 @@
   "type": "module",
   "packageManager": "pnpm@12.18.0",
   "engines": {
-    "node": ">=20.19"
+    "node": "^22.18.0 || >=24.11.0"
   },
   "scripts": {
     "build": "pnpm -r build",
@@ -15,9 +15,14 @@
     "format:check": "prettier --check .",
     "storybook": "pnpm --filter @org/ui storybook",
     "storybook:rhf": "pnpm --filter @org/ui-rhf storybook",
-    "check:package": "pnpm -r check:package"
+    "check:package": "pnpm -r check:package",
+    "build-storybook": "pnpm -r build-storybook",
+    "check:stories": "pnpm -r --workspace-concurrency=1 check:stories",
+    "version-packages": "changeset version",
+    "release": "pnpm build && pnpm check:package && changeset publish"
   },
   "devDependencies": {
+    "@changesets/cli": "^3.0.3",
     "@eslint/js": "~9.39.5",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
