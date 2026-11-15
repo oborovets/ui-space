@@ -29,3 +29,4 @@
 
 ## 2026-11-16 — Done
 - All three steps committed on `feat/structure`.
+- Commit: aebad7d (step 3).
