@@ -33,7 +33,17 @@ CSS variables after the import:
 ## Usage
 
 ```tsx
-import { Button, Checkbox, Chip, Select, TextField } from '@org/ui';
+import {
+  Autocomplete,
+  Button,
+  Checkbox,
+  Chip,
+  RadioGroup,
+  Select,
+  Switch,
+  Textarea,
+  TextField,
+} from '@org/ui';
 ```
 
 ### Button
@@ -88,7 +98,67 @@ const [accepted, setAccepted] = useState<boolean | 'indeterminate'>(false);
 <Checkbox label="Accept terms" checked={accepted} onCheckedChange={setAccepted} />;
 ```
 
-Uncontrolled: `defaultChecked`. With `name`, Select and Checkbox submit in native forms.
+Uncontrolled: `defaultChecked`.
+
+### Textarea
+
+```tsx
+<Textarea label="Message" maxLength={200} showCount helperText="Keep it short." />
+```
+
+Grows with its content by default using CSS `field-sizing: content` (Chromium and Safari; Firefox
+ignores it and uses `rows`). Pass `autoResize={false}` for a fixed height controlled by `rows`.
+
+### RadioGroup
+
+```tsx
+<RadioGroup
+  label="Plan"
+  orientation="horizontal"
+  value={plan}
+  onValueChange={setPlan}
+  options={[
+    { value: 'free', label: 'Free', description: 'For personal projects.' },
+    { value: 'pro', label: 'Pro' },
+  ]}
+/>
+```
+
+Option `value` must not be `""`. `ref` points to the group root; calling `.focus()` on it focuses the
+checked radio (or the first enabled one). `orientation` only affects layout; arrow keys work in both
+directions.
+
+### Switch
+
+```tsx
+<Switch label="Newsletter" size="sm" checked={on} onCheckedChange={setOn} />
+```
+
+### Autocomplete
+
+```tsx
+<Autocomplete
+  label="Country"
+  placeholder="Pick a country"
+  value={country}
+  onValueChange={setCountry}
+  options={[
+    { value: 'ua', label: 'Ukraine', keywords: ['kyiv'] },
+    { value: 'pl', label: 'Poland' },
+  ]}
+/>
+```
+
+Searchable single select. Filtering is a case-insensitive substring match on `textValue` (or the
+string `label`, or `value`) plus `keywords`. Options with a non-string `label` need `textValue`.
+For async search pass `shouldFilter={false}`, update `options` from `onInputChange` and set
+`loading`; keep the selected option in `options` so its label stays visible. A controlled
+`value=""` shows the placeholder.
+
+## Native forms
+
+With `name`, TextField, Textarea, Select, Autocomplete, Checkbox, RadioGroup and Switch all submit in
+native forms (and honor `required`).
 
 ## Utilities
 

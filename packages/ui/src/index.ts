@@ -1,10 +1,18 @@
+export { Autocomplete } from './components/autocomplete';
+export type { AutocompleteOption, AutocompleteProps } from './components/autocomplete';
 export { Button, buttonVariants } from './components/button';
 export type { ButtonProps } from './components/button';
 export { Checkbox } from './components/checkbox';
 export type { CheckboxProps } from './components/checkbox';
 export { Chip, chipVariants } from './components/chip';
 export type { ChipProps } from './components/chip';
+export { RadioGroup } from './components/radio-group';
+export type { RadioGroupOption, RadioGroupProps } from './components/radio-group';
 export { Select } from './components/select';
 export type { SelectOption, SelectOptionGroup, SelectProps } from './components/select';
+export { Switch } from './components/switch';
+export type { SwitchProps } from './components/switch';
+export { Textarea } from './components/textarea';
+export type { TextareaProps } from './components/textarea';
 export { TextField } from './components/text-field';
 export type { TextFieldProps } from './components/text-field';

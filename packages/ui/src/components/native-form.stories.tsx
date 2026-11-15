@@ -1,10 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 
+import { Autocomplete } from './autocomplete';
 import { Button } from './button';
 import { Checkbox } from './checkbox';
+import { RadioGroup } from './radio-group';
 import { Select } from './select';
+import { Switch } from './switch';
 import { TextField } from './text-field';
+import { Textarea } from './textarea';
 
 const meta = {
   title: 'Examples/NativeForm',
@@ -43,6 +47,27 @@ export const NativeForm: Story = {
           ]}
         />
         <Checkbox name="terms" value="yes" label="Accept terms" defaultChecked />
+        <Textarea name="message" label="Message" defaultValue="Hi" />
+        <RadioGroup
+          name="plan"
+          label="Plan"
+          defaultValue="pro"
+          options={[
+            { value: 'free', label: 'Free' },
+            { value: 'pro', label: 'Pro' },
+          ]}
+        />
+        <Switch name="newsletter" label="Newsletter" defaultChecked />
+        <Autocomplete
+          name="country"
+          label="Country"
+          defaultValue="ua"
+          options={[
+            { value: 'ua', label: 'Ukraine' },
+            { value: 'pl', label: 'Poland' },
+          ]}
+          required
+        />
         <Button type="submit">Submit</Button>
         <pre data-testid="submitted" className="rounded-md bg-muted p-3 text-xs">
           {submitted ? JSON.stringify(submitted, null, 2) : 'Nothing submitted yet'}

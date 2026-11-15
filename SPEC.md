@@ -39,10 +39,10 @@ packages/ui/
 │   ├── index.ts           public entry: explicit named re-exports
 │   ├── utils.ts           public entry: `cn` (server-safe)
 │   ├── styles.css         theme tokens, copied to dist/styles.css
-│   ├── lib/cn.ts
+│   ├── lib/           cn.ts, use-controllable-state.ts
 │   ├── primitives/        vendored shadcn code (internal)
 │   └── components/
-│       ├── field/         internal: use-field-ids, field-label, field-helper-text
+│       ├── field/         internal: use-field-ids, field-label, field-group-label, field-helper-text
 │       └── <name>/        <name>.tsx, <name>.stories.tsx, index.ts
 └── tsdown.config.ts
 ```
@@ -60,9 +60,11 @@ packages/ui/
 
 - Named exports only; components are `function` declarations (no `React.FC`, no `forwardRef`, no `defaultProps`).
 - Props are a `type` named `<Name>Props`, exported, and extend `React.ComponentProps<...>`.
-- `ref` is a regular prop (React 19) and targets the focusable control (Chip: the root span).
+- `ref` is a regular prop (React 19) and targets the focusable control (Chip: the root span;
+  RadioGroup: the group root (focus moves to the checked radio); Autocomplete: the trigger).
 - `className` targets the outermost element; inner parts get `<part>ClassName`
-  (`inputClassName`, `triggerClassName`, `contentClassName`, `checkboxClassName`).
+  (`inputClassName`, `triggerClassName`, `contentClassName`, `checkboxClassName`, `textareaClassName`, `groupClassName`, `itemClassName`,
+  `switchClassName`).
 - Unknown props go to the control.
 - Support controlled and uncontrolled use: `value`/`defaultValue`/`on*Change`, `checked`/`defaultChecked`.
 - RHF-readiness contract: always pass through `name`, `id`, `onBlur`, `disabled`, `required`
@@ -73,13 +75,15 @@ packages/ui/
 
 ## 6. Field pattern
 
-Form controls (TextField, Select, Checkbox) share: `label`, `helperText`, `error: boolean`.
+Form controls (TextField, Textarea, Select, Autocomplete, Checkbox, RadioGroup, Switch) share: `label`, `helperText`, `error: boolean`.
 
 - ids come from `useId` (`useFieldIds`), overridable by `id`.
 - The label uses `htmlFor` with the control id.
 - With `error`, the control gets `aria-invalid="true"` and the helper text is styled as destructive.
 - With helper text, the control gets `aria-describedby` pointing to it (merged with a user value).
 - `required` shows an `aria-hidden` `*` marker in the label and sets `required` on the control.
+- Groups (RadioGroup) use `role="radiogroup"` labelled by `FieldGroupLabel` via `aria-labelledby`;
+  `aria-invalid`/`aria-describedby` go on the group.
 
 ## 7. Accessibility checklist
 
@@ -96,6 +100,7 @@ Form controls (TextField, Select, Checkbox) share: `label`, `helperText`, `error
 - CSS variables keep shadcn names for compatibility with shadcn themes.
 - Dark mode via the `.dark` class (`@custom-variant dark`).
 - Merge classes with `cn` (clsx + tailwind-merge); consumer `className` comes last.
+- Unchecked boundaries of checkbox/radio/switch use `border-muted-foreground` (3:1).
 - `styles.css` contains tokens, `@theme inline` and `@source "./"`; no `@import "tailwindcss"` and no global base styles.
 
 ## 9. Server / client
@@ -122,4 +127,4 @@ Form controls (TextField, Select, Checkbox) share: `label`, `helperText`, `error
 ## 12. Future
 
 - `@org/ui-rhf`: wrappers that connect the components to react-hook-form via `Controller`.
-- Missing components: Textarea (multiline TextField), Radio group, Switch, and others as needed.
+- Public Popover; Autocomplete multi-select and option groups; others as needed.
