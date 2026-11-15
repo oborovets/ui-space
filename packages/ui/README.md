@@ -38,6 +38,15 @@ import {
   Button,
   Checkbox,
   Chip,
+  ConfirmDialog,
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
   Popover,
   PopoverAnchor,
   PopoverContent,
@@ -316,6 +325,82 @@ Caveats:
 - Icon-only buttons still need `aria-label` (the tooltip then acts as a description).
 - Tooltips do not appear on touch devices.
 - Do not put tooltips on disabled controls (they receive no pointer events); explain in visible text instead.
+
+### Dialog
+
+```tsx
+<Dialog>
+  <DialogTrigger asChild>
+    <Button variant="outline">Edit profile</Button>
+  </DialogTrigger>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle>Edit profile</DialogTitle>
+      <DialogDescription>Make changes to your profile here.</DialogDescription>
+    </DialogHeader>
+    ...
+    <DialogFooter>
+      <DialogClose asChild>
+        <Button variant="outline">Cancel</Button>
+      </DialogClose>
+      <Button>Save</Button>
+    </DialogFooter>
+  </DialogContent>
+</Dialog>
+```
+
+Parts: `Dialog`, `DialogTrigger`, `DialogContent`, `DialogHeader`, `DialogFooter`, `DialogTitle`,
+`DialogDescription`, `DialogClose`.
+
+- `DialogTitle` is always required; hide it visually with `className="sr-only"`.
+- Without a `DialogDescription` pass `aria-describedby={undefined}` to `DialogContent`.
+- `showCloseButton` (default `true`) toggles the built-in close button; `closeLabel` (default
+  `'Close'`) is its accessible name, so translate it.
+- Widen the dialog via `className` on `DialogContent` (e.g. `sm:max-w-2xl`).
+- Long content scrolls inside the dialog (max height is the viewport minus 2rem).
+
+### ConfirmDialog
+
+```tsx
+<ConfirmDialog
+  trigger={<Button variant="destructive">Delete</Button>}
+  variant="destructive"
+  title="Delete project?"
+  description="This action cannot be undone."
+  confirmLabel="Delete"
+  onConfirm={() => deleteProject()}
+>
+  {error ? <p role="alert">{error}</p> : null}
+</ConfirmDialog>
+```
+
+An alert dialog (`role="alertdialog"`) for destructive or irreversible confirmations; Cancel is
+focused first. `onConfirm` may be sync (closes the dialog) or return a promise: Confirm shows a
+loading state and the dialog cannot be dismissed meanwhile; on resolve it closes, on reject it stays
+open and focus returns to Confirm. Rejections are caught and not rethrown, so show the error
+yourself, e.g. through `children` (rendered between header and footer). Control it with
+`open`/`onOpenChange` or `defaultOpen`; `trigger` is optional. Unknown props (`className`, `ref`,
+`onCloseAutoFocus`, `size`) go to the content element.
+
+#### Opening a dialog from a menu item
+
+Render the `Dialog`/`ConfirmDialog` outside the menu content, controlled by state, and set that
+state from the item's `onSelect`. Return focus to the menu trigger explicitly:
+
+```tsx
+<ConfirmDialog
+  open={open}
+  onOpenChange={setOpen}
+  onCloseAutoFocus={(e) => {
+    e.preventDefault();
+    triggerRef.current?.focus();
+  }}
+  ...
+/>
+```
+
+Nesting the dialog inside the menu content unmounts it when the menu closes, and modal menus can
+leave `pointer-events: none` on the body.
 
 ## Native forms
 

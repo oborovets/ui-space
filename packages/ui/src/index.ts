@@ -6,6 +6,8 @@ export { Checkbox } from './components/checkbox';
 export type { CheckboxProps } from './components/checkbox';
 export { Chip, chipVariants } from './components/chip';
 export type { ChipProps } from './components/chip';
+export { ConfirmDialog } from './components/confirm-dialog';
+export type { ConfirmDialogProps } from './components/confirm-dialog';
 export { DataTable, createDataTableColumnHelper } from './components/data-table';
 export type {
   DataTableColumnDef,
@@ -18,6 +20,26 @@ export type {
   DataTableSortingState,
   DataTableToolbarContext,
 } from './components/data-table';
+export {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from './components/dialog';
+export type {
+  DialogCloseProps,
+  DialogContentProps,
+  DialogDescriptionProps,
+  DialogFooterProps,
+  DialogHeaderProps,
+  DialogProps,
+  DialogTitleProps,
+  DialogTriggerProps,
+} from './components/dialog';
 export { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from './components/popover';
 export type {
   PopoverAnchorProps,

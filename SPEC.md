@@ -110,6 +110,7 @@ Form controls (TextField, Textarea, Select, Autocomplete, Checkbox, RadioGroup, 
 - Scrollable regions without focusable content need a keyboard-focusable labelled container (Table `scrollLabel`).
 - Loading uses `aria-busy` and blocks interaction.
 - Never nest interactive elements (Chip uses sibling buttons).
+- Every dialog has a `DialogTitle` (visually hidden if needed); destructive or irreversible confirmations use `ConfirmDialog` (`role="alertdialog"`).
 - Tooltips are supplementary: no essential info only in a tooltip, icon-only triggers still need `aria-label`. Popover content (`role="dialog"`) needs `aria-label`/`aria-labelledby`.
 
 ## 8. Styling and theming
@@ -148,6 +149,7 @@ Form controls (TextField, Textarea, Select, Autocomplete, Checkbox, RadioGroup, 
 
 ## 12. Future
 
+- Public AlertDialog parts, Sheet/Drawer.
 - Tooltip convenience prop, PopoverHeader/Title/Description; Autocomplete multi-select and option groups; others as needed.
 - DataTable: per-column filters, shift-range selection, column pinning/resizing.
 
