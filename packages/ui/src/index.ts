@@ -1,3 +1,5 @@
+export { Alert, AlertDescription, AlertTitle } from './components/alert';
+export type { AlertDescriptionProps, AlertProps, AlertTitleProps } from './components/alert';
 export { Autocomplete } from './components/autocomplete';
 export type { AutocompleteOption, AutocompleteProps } from './components/autocomplete';
 export { Button, buttonVariants } from './components/button';
@@ -72,6 +74,8 @@ export type {
   DropdownMenuSubTriggerProps,
   DropdownMenuTriggerProps,
 } from './components/dropdown-menu';
+export { EmptyState } from './components/empty-state';
+export type { EmptyStateProps } from './components/empty-state';
 export { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from './components/popover';
 export type {
   PopoverAnchorProps,

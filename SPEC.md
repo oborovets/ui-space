@@ -108,6 +108,7 @@ Form controls (TextField, Textarea, Select, Autocomplete, Checkbox, RadioGroup, 
 - Controls have an accessible name (label, `aria-label` or `aria-labelledby`).
 - No axe violations: `pnpm check:stories` renders every story in headless Chromium (Vitest browser mode via `@storybook/addon-vitest`) and fails on any violation (`a11y.test = 'error'`). It is a smoke check of stories, not a unit-test suite: do not add `*.test.ts` files. Opting a story out (`a11y.test: 'todo'`/`'off'`) needs a comment with the reason.
 - Scrollable regions without focusable content need a keyboard-focusable labelled container (Table `scrollLabel`).
+- Alert has no implicit role: static alerts on page load get none; inserted urgent messages `role="alert"`, polite ones `role="status"` in an already-mounted region. EmptyState is not a live region.
 - Loading uses `aria-busy` and blocks interaction.
 - Spinner has `role="status"` + label; inside a control that already has `aria-busy` (Button) it is `aria-hidden`. Skeletons are `aria-hidden`; pair them with `aria-busy` on the container and a status text. Live regions (`role="status"`) stay mounted; change their text instead of mounting them with content.
 - Never nest interactive elements (Chip uses sibling buttons).
@@ -154,6 +155,7 @@ Form controls (TextField, Textarea, Select, Autocomplete, Checkbox, RadioGroup, 
 ## 12. Future
 
 - Public AlertDialog parts, Sheet/Drawer.
+- `--success`/`--warning`/`--info` tokens + matching Alert/Toast variants; public `Empty*` compound parts.
 - Tooltip convenience prop, PopoverHeader/Title/Description; Autocomplete multi-select and option groups; others as needed.
 - DataTable: per-column filters, shift-range selection, column pinning/resizing.
 

@@ -34,6 +34,9 @@ CSS variables after the import:
 
 ```tsx
 import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
   Autocomplete,
   Button,
   Checkbox,
@@ -61,6 +64,7 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
+  EmptyState,
   Popover,
   PopoverAnchor,
   PopoverContent,
@@ -116,6 +120,33 @@ import {
 - Has `role="status"` and an accessible name (`label`, default "Loading"). Sizes: `sm`, default, `lg`.
 - Pass `aria-hidden` when the surrounding control or text already announces the state (`Button` does this).
 - Keeps spinning under `prefers-reduced-motion` (essential progress).
+
+### Alert
+
+```tsx
+<Alert variant="destructive" role="alert">
+  <CircleAlertIcon />
+  <AlertTitle>Error: payment failed</AlertTitle>
+  <AlertDescription>Check your card details and try again.</AlertDescription>
+</Alert>
+```
+
+- Variants: `default`, `destructive`. There is no default `role`: a static alert present on page load needs none.
+- For a message inserted after load use `role="alert"` (urgent) or `role="status"` (polite). The live region must
+  already be mounted, so toggle the `Alert` inside a wrapper that stays in the DOM.
+- Icons are decorative (`aria-hidden`). The title must state the meaning (for example "Error: …"), not rely on colour.
+- `AlertTitle asChild` renders your own element, for example a heading.
+
+### EmptyState
+
+```tsx
+<EmptyState icon={<FolderIcon />} title="No projects yet" description="Create your first project.">
+  <Button>Create project</Button>
+</EmptyState>
+```
+
+- `titleAs` sets the title element (default `div`, or `h2` to `h6` when it heads a section).
+- `size="sm"` is for tables, cards and popovers. It is not a live region.
 
 ### Skeleton
 
@@ -270,7 +301,8 @@ const columns = h.columns([
 - Column `meta`: `label` (name in the column menu), `align` (`'start' | 'center' | 'end'`), `headerClassName`,
   `cellClassName`.
 - `loading` marks the table busy (`aria-busy`), dims and disables the rows and the pager, and shows skeleton rows
-  (`Skeleton`) when there are no rows yet. `emptyState` replaces the "No results." message.
+  (`Skeleton`) when there are no rows yet. The default empty message renders an
+  `EmptyState`; pass your own `EmptyState` to `emptyState` for an icon or actions.
 - `density`, `striped`, `stickyHeader`, `scrollLabel` and `tableClassName` are passed to `Table`.
 
 **Server mode.** Set `manual`, pass `rowCount` and control `pagination`, `sorting` and `globalFilter`. `data` is the

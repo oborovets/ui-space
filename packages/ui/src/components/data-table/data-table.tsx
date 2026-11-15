@@ -6,6 +6,7 @@ import type * as React from 'react';
 import { cn } from '../../lib/cn';
 import { useControllableState } from '../../lib/use-controllable-state';
 import { Checkbox } from '../checkbox';
+import { EmptyState } from '../empty-state';
 import { Skeleton } from '../skeleton';
 import {
   Table,
@@ -362,7 +363,7 @@ function DataTable<TData extends RowData>({
                 colSpan={visibleColumnCount}
                 className="h-24 text-center text-muted-foreground"
               >
-                {emptyState ?? labels.noResults}
+                {emptyState ?? <EmptyState size="sm" title={labels.noResults} />}
               </TableCell>
             </TableRow>
           ) : null}

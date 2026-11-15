@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { EllipsisIcon } from 'lucide-react';
+import { EllipsisIcon, SearchIcon } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { Button } from '../button';
@@ -11,6 +11,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '../dropdown-menu';
+import { EmptyState } from '../empty-state';
 
 import { DataTable } from './data-table';
 import { createDataTableColumnHelper } from './data-table-features';
@@ -342,6 +343,30 @@ export const Loading: Story = {
 export const Empty: Story = {
   render: function Render() {
     return <DataTable columns={columns} data={noPayments} aria-label="Payments" />;
+  },
+};
+
+export const CustomEmptyState: Story = {
+  render: function Render() {
+    return (
+      <DataTable
+        columns={columns}
+        data={noPayments}
+        aria-label="Payments"
+        emptyState={
+          <EmptyState
+            size="sm"
+            icon={<SearchIcon />}
+            title="No payments"
+            description="Try another search."
+          >
+            <Button size="sm" variant="outline">
+              Clear search
+            </Button>
+          </EmptyState>
+        }
+      />
+    );
   },
 };
 
