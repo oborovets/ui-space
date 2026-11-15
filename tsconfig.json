@@ -1,5 +1,6 @@
 {
   "extends": "./tsconfig.base.json",
+  "compilerOptions": { "paths": { "@org/ui": ["./packages/ui/src/index.ts"] } },
   "include": [
     "packages/*/src",
     "packages/*/.storybook/*.ts",

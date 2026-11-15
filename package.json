@@ -14,7 +14,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "storybook": "pnpm --filter @org/ui storybook",
-    "check:package": "pnpm --filter @org/ui check:package"
+    "storybook:rhf": "pnpm --filter @org/ui-rhf storybook",
+    "check:package": "pnpm -r check:package"
   },
   "devDependencies": {
     "@eslint/js": "~9.39.5",

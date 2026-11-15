@@ -5,8 +5,9 @@
 - Built on [shadcn/ui](https://ui.shadcn.com) (new-york-v4): Radix primitives, Tailwind v4, `cva`.
 - Small public surface: the public API is exactly `src/index.ts` and `src/utils.ts`.
 - Accessible by default: keyboard, focus, labels and ARIA work without extra props.
-- RHF-ready, not RHF-coupled: components follow a prop contract (section 5) that a future
-  `@org/ui-rhf` package can wrap with `Controller`. There is no `react-hook-form` dependency.
+- RHF-ready, not RHF-coupled: components follow a prop contract (section 5) that the
+  `@org/ui-rhf` package wraps with `useController`. `@org/ui` has no `react-hook-form` dependency;
+  the bindings live in `@org/ui-rhf` (section 13).
 
 ## 2. Tech stack and versions
 
@@ -44,6 +45,17 @@ packages/ui/
 │   └── components/
 │       ├── field/         internal: use-field-ids, field-label, field-group-label, field-helper-text
 │       └── <name>/        <name>.tsx, <name>.stories.tsx, index.ts
+└── tsdown.config.ts
+
+packages/ui-rhf/
+├── .storybook/            main.ts, preview.tsx, preview.css (aliases @org/ui to ui source)
+├── src/
+│   ├── index.ts           public entry: explicit named re-exports
+│   ├── lib/               form-controller.ts (internal `useFormController`)
+│   ├── components/        form-<name>.tsx
+│   └── stories/           form.stories.tsx
+├── tsconfig.json          typecheck, `paths` maps @org/ui to ui source
+├── tsconfig.build.json    build, no `paths`
 └── tsdown.config.ts
 ```
 
@@ -116,7 +128,8 @@ Form controls (TextField, Textarea, Select, Autocomplete, Checkbox, RadioGroup, 
 3. Add `<name>.stories.tsx` (CSF3, `satisfies Meta`, `tags: ['autodocs']`) covering every state.
 4. Add `src/components/<name>/index.ts` and explicit named exports in `src/index.ts`.
 5. Add an entry under `[Unreleased]` in `packages/ui/CHANGELOG.md` and update the package README.
-6. Run `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm build`, `pnpm check:package`.
+6. If the component is a form control, add a `Form<Name>` binding in `@org/ui-rhf` (section 13).
+7. Run `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm build`, `pnpm check:package`.
 
 ## 11. Versioning and changelog
 
@@ -126,5 +139,35 @@ Form controls (TextField, Textarea, Select, Autocomplete, Checkbox, RadioGroup, 
 
 ## 12. Future
 
-- `@org/ui-rhf`: wrappers that connect the components to react-hook-form via `Controller`.
 - Public Popover; Autocomplete multi-select and option groups; others as needed.
+
+## 13. `@org/ui-rhf`
+
+- **Dependency direction**: `@org/ui-rhf` depends on `@org/ui` (peer) and `react-hook-form` (peer, `^7.55.0`).
+  `@org/ui` never depends on it. Peer range policy: the lowest version whose API we use; bump it only when a binding needs a newer API.
+- **Naming**: one `Form<Component>` per control, a `function` declaration in `src/components/form-<name>.tsx`,
+  props type `Form<Component>Props`, named exports only, no `'use client'` in source (the build adds the banner).
+- **Generics**: `<TFieldValues, TName extends FieldPathByValue<TFieldValues, ValueType>, TTransformedValues>`.
+  `name` is type-checked only when `control` is passed; inside `FormProvider` without `control` any path is accepted.
+  The generics are kept even if `no-unnecessary-type-parameters` flags them (targeted `eslint-disable-next-line` with a reason).
+- **Mapping**:
+
+  | Binding            | Name value type                | Value prop | Change handler                                |
+  | ------------------ | ------------------------------ | ---------- | --------------------------------------------- |
+  | `FormTextField`    | `string \| null \| undefined`  | `value`    | `onChange(event)`                             |
+  | `FormTextarea`     | `string \| null \| undefined`  | `value`    | `onChange(event)`                             |
+  | `FormSelect`       | `string \| null \| undefined`  | `value`    | `onValueChange(value)`                        |
+  | `FormRadioGroup`   | `string \| null \| undefined`  | `value`    | `onValueChange(value)`                        |
+  | `FormAutocomplete` | `string \| null \| undefined`  | `value`    | `onValueChange(value)`                        |
+  | `FormCheckbox`     | `boolean \| null \| undefined` | `checked`  | `onCheckedChange(checked)`, stores `=== true` |
+  | `FormSwitch`       | `boolean \| null \| undefined` | `checked`  | `onCheckedChange(checked)`                    |
+
+- **Error and helper text**: `error` = `fieldState.invalid`; `helperText` = the error message when non-empty, otherwise the `helperText` prop.
+- **Required**: `required` prop wins; otherwise derived from `rules.required` (`true`, a message, or `{ value: true }`).
+- **Callbacks**: RHF handlers run first, then the consumer's `onChange` / `onValueChange` / `onCheckedChange` / `onBlur`.
+  RHF-owned props (`name`, `value`/`checked`, `error`, `ref`, `disabled`) are not accepted from the consumer.
+- **No `ref` prop**: RHF owns the ref for focus-on-error; consumers use `setFocus(name)`.
+- **Typecheck and build**: `tsconfig.json` uses `paths` (`@org/ui` to ui source) so typecheck needs no ui build;
+  `tsconfig.build.json` has no `paths`, so `@org/ui` stays external in the bundle.
+- **Storybook**: `pnpm storybook:rhf` on port 6007; `@org/ui` is aliased to ui source.
+- **Adding a binding**: 1) create `src/components/form-<name>.tsx` following an existing binding; 2) export it and its props type from `src/index.ts`; 3) add it to the `Examples/ReactHookForm` stories; 4) update the mapping table here, the README and `CHANGELOG.md`; 5) run the checks from section 10.
