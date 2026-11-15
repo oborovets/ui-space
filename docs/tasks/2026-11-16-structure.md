@@ -1,6 +1,6 @@
 # Wave 4: structure (Tabs, Card, Badge, Avatar, Separator, Breadcrumb)
 
-**Status:** in development (step 3)
+**Status:** done
 **Request:** "Давай наступну хвилю компонентів" — the structure wave proposed earlier: Tabs, Card, Badge, Avatar, Separator, Breadcrumb. (success/warning tokens are a separate task.)
 
 ---
@@ -20,3 +20,12 @@
 - Added `primitives/avatar.tsx`, `primitives/tabs.tsx`, `components/avatar/` (label → role=img, alt=""), `components/tabs/` (panel focus ring) + stories; exports, README, SPEC §7/§12, `.changeset/structure-avatar-tabs.md`.
 - Deviation (accepted): AvatarFallback / AvatarGroupCount use `text-foreground` — axe flagged muted-foreground on bg-muted (4.34:1), consistent with SPEC §8.
 - tsc, lint, format, build, check:package pass; check:stories ui 176/176, ui-rhf 4/4. Browser: vertical Tabs ArrowDown → Password active; panel shows 3px ring on keyboard focus; Avatar role=img "Jane Doe", img alt="".
+- Commit: e5d5c02 (step 2).
+
+## 2026-11-16 — Implemented step 3 (developer)
+- Added `components/breadcrumb/` (7 parts, local a11y edits) + stories; exports, README, SPEC §7 (+ collapsed-menu exception), `.changeset/structure-breadcrumb.md`.
+- axe did not flag BreadcrumbSeparator's role, kept as upstream.
+- tsc, lint, format, build, check:package pass; check:stories ui 182/182, ui-rhf 4/4. Browser: nav "breadcrumb", page aria-current without role=link, ellipsis trigger named "Show hidden pages", Enter opens menu with link items.
+
+## 2026-11-16 — Done
+- All three steps committed on `feat/structure`.

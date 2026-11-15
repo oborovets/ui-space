@@ -120,9 +120,10 @@ Form controls (TextField, Textarea, Select, Autocomplete, Checkbox, RadioGroup, 
 - Never nest interactive elements (Chip uses sibling buttons).
 - Tabs: label the tablist when ambiguous; panels stay focusable (do not remove `tabIndex`). `activationMode="manual"` when switching panels is expensive.
 - Avatar: `label` gives it `role="img"` + name; without `label` it is decorative (`aria-hidden`); never rely on the image `alt`.
+- Breadcrumb: `nav` landmark with a localised `aria-label`; current page is `BreadcrumbPage` (`aria-current="page"`, not a link); separators are `aria-hidden`; a collapsed ellipsis inside a menu trigger names it via `label`.
 - Badges never carry meaning by colour alone. Count badges include context in sr-only text.
 - Separators are decorative by default; use `decorative={false}` only between distinct content groups.
-- Menus (`DropdownMenu`) are for actions/options, not navigation trees; icon-only menu triggers need `aria-label` (row actions: include the row name).
+- Menus (`DropdownMenu`) are for actions/options, not navigation trees (the collapsed-breadcrumb menu of hidden ancestors is an allowed exception); icon-only menu triggers need `aria-label` (row actions: include the row name).
 - Every dialog has a `DialogTitle` (visually hidden if needed); destructive or irreversible confirmations use `ConfirmDialog` (`role="alertdialog"`).
 - Tooltips are supplementary: no essential info only in a tooltip, icon-only triggers still need `aria-label`. Popover content (`role="dialog"`) needs `aria-label`/`aria-labelledby`.
 

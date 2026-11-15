@@ -18,6 +18,24 @@ export type {
 } from './components/avatar';
 export { Badge, badgeVariants } from './components/badge';
 export type { BadgeProps } from './components/badge';
+export {
+  Breadcrumb,
+  BreadcrumbEllipsis,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from './components/breadcrumb';
+export type {
+  BreadcrumbEllipsisProps,
+  BreadcrumbItemProps,
+  BreadcrumbLinkProps,
+  BreadcrumbListProps,
+  BreadcrumbPageProps,
+  BreadcrumbProps,
+  BreadcrumbSeparatorProps,
+} from './components/breadcrumb';
 export { Button, buttonVariants } from './components/button';
 export type { ButtonProps } from './components/button';
 export {

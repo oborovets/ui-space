@@ -44,6 +44,13 @@ import {
   AvatarGroupCount,
   AvatarImage,
   Badge,
+  Breadcrumb,
+  BreadcrumbEllipsis,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
   Button,
   Card,
   CardAction,
@@ -152,6 +159,28 @@ import {
 
 - `Badge` is a static label (status, count, category); `asChild` only to render it as a link. Use `Chip` for tokens that toggle or can be removed.
 - Variants: `default`, `secondary`, `destructive`, `outline` (same colours as `Chip`). Never rely on colour alone; add context in sr-only text for counts.
+
+### Breadcrumb
+
+```tsx
+<Breadcrumb aria-label="Breadcrumb">
+  <BreadcrumbList>
+    <BreadcrumbItem>
+      <BreadcrumbLink asChild>
+        <Link href="/projects">Projects</Link>
+      </BreadcrumbLink>
+    </BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem>
+      <BreadcrumbPage>Alpha</BreadcrumbPage>
+    </BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>
+```
+
+- `Breadcrumb` renders a `nav` labelled "breadcrumb"; pass a localised `aria-label`. The current page is `BreadcrumbPage` (`aria-current="page"`, not a link).
+- `BreadcrumbLink asChild` renders your router link (for example `next/link`).
+- Collapsed trail: put `<BreadcrumbEllipsis label="Show hidden pages" />` inside a `DropdownMenuTrigger` listing the hidden ancestors as links.
 
 ### Spinner
 
