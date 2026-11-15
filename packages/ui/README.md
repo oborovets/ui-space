@@ -67,6 +67,8 @@ import {
   PopoverTrigger,
   RadioGroup,
   Select,
+  Skeleton,
+  Spinner,
   Switch,
   Table,
   TableBody,
@@ -102,6 +104,32 @@ import {
 ```tsx
 <Chip label="React" selected={on} onClick={toggle} onDelete={remove} deleteLabel="Remove React" />
 ```
+
+### Spinner
+
+```tsx
+<Spinner />
+<Spinner size="lg" label="Saving" />
+<span role="status"><Spinner aria-hidden /> Loading results…</span>
+```
+
+- Has `role="status"` and an accessible name (`label`, default "Loading"). Sizes: `sm`, default, `lg`.
+- Pass `aria-hidden` when the surrounding control or text already announces the state (`Button` does this).
+- Keeps spinning under `prefers-reduced-motion` (essential progress).
+
+### Skeleton
+
+```tsx
+<div aria-busy="true">
+  <span role="status" className="sr-only">
+    Loading profile
+  </span>
+  <Skeleton className="size-12 rounded-full" />
+</div>
+```
+
+- Always `aria-hidden`: pair it with `aria-busy` on the loading container and a status text.
+- The pulse animation is disabled under `prefers-reduced-motion`.
 
 ### TextField
 
@@ -242,7 +270,7 @@ const columns = h.columns([
 - Column `meta`: `label` (name in the column menu), `align` (`'start' | 'center' | 'end'`), `headerClassName`,
   `cellClassName`.
 - `loading` marks the table busy (`aria-busy`), dims and disables the rows and the pager, and shows skeleton rows
-  when there are no rows yet. `emptyState` replaces the "No results." message.
+  (`Skeleton`) when there are no rows yet. `emptyState` replaces the "No results." message.
 - `density`, `striped`, `stickyHeader`, `scrollLabel` and `tableClassName` are passed to `Table`.
 
 **Server mode.** Set `manual`, pass `rowCount` and control `pagination`, `sorting` and `globalFilter`. `data` is the

@@ -109,6 +109,7 @@ Form controls (TextField, Textarea, Select, Autocomplete, Checkbox, RadioGroup, 
 - No axe violations: `pnpm check:stories` renders every story in headless Chromium (Vitest browser mode via `@storybook/addon-vitest`) and fails on any violation (`a11y.test = 'error'`). It is a smoke check of stories, not a unit-test suite: do not add `*.test.ts` files. Opting a story out (`a11y.test: 'todo'`/`'off'`) needs a comment with the reason.
 - Scrollable regions without focusable content need a keyboard-focusable labelled container (Table `scrollLabel`).
 - Loading uses `aria-busy` and blocks interaction.
+- Spinner has `role="status"` + label; inside a control that already has `aria-busy` (Button) it is `aria-hidden`. Skeletons are `aria-hidden`; pair them with `aria-busy` on the container and a status text. Live regions (`role="status"`) stay mounted; change their text instead of mounting them with content.
 - Never nest interactive elements (Chip uses sibling buttons).
 - Menus (`DropdownMenu`) are for actions/options, not navigation trees; icon-only menu triggers need `aria-label` (row actions: include the row name).
 - Every dialog has a `DialogTitle` (visually hidden if needed); destructive or irreversible confirmations use `ConfirmDialog` (`role="alertdialog"`).
@@ -121,6 +122,7 @@ Form controls (TextField, Textarea, Select, Autocomplete, Checkbox, RadioGroup, 
 - Dark mode via the `.dark` class (`@custom-variant dark`).
 - Merge classes with `cn` (clsx + tailwind-merge); consumer `className` comes last.
 - Unchecked boundaries of checkbox/radio/switch use `border-muted-foreground` (3:1).
+- Decorative animations (`animate-pulse`) use `motion-reduce:animate-none`; spinners keep spinning (essential progress).
 - Disabled fields dim the label and control only (opacity-50 on the label and on the control/its box, never on the field wrapper, and never twice); helper, error and counter text keep full contrast. Dimmed labels must stay associated with the disabled control (htmlFor, or aria-labelledby from a disabled/aria-disabled group) so axe treats them as inactive.
 - `styles.css` contains tokens, `@theme inline` and `@source "./"`; no `@import "tailwindcss"` and no global base styles.
 

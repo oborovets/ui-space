@@ -6,6 +6,7 @@ import type * as React from 'react';
 import { cn } from '../../lib/cn';
 import { useControllableState } from '../../lib/use-controllable-state';
 import { Checkbox } from '../checkbox';
+import { Skeleton } from '../skeleton';
 import {
   Table,
   TableBody,
@@ -348,7 +349,7 @@ function DataTable<TData extends RowData>({
                   <TableRow key={rowIndex} aria-hidden="true">
                     {table.getVisibleLeafColumns().map((column) => (
                       <TableCell key={column.id}>
-                        <div className="h-4 animate-pulse rounded bg-muted" />
+                        <Skeleton className="h-4" />
                       </TableCell>
                     ))}
                   </TableRow>
@@ -382,11 +383,9 @@ function DataTable<TData extends RowData>({
           ))}
         </TableBody>
       </Table>
-      {showSkeleton ? (
-        <span role="status" className="sr-only">
-          {labels.loading}
-        </span>
-      ) : null}
+      <span role="status" className="sr-only">
+        {showSkeleton ? labels.loading : null}
+      </span>
       {enablePagination ? (
         <DataTablePagination
           table={table}

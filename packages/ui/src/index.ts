@@ -83,6 +83,10 @@ export { RadioGroup } from './components/radio-group';
 export type { RadioGroupOption, RadioGroupProps } from './components/radio-group';
 export { Select } from './components/select';
 export type { SelectOption, SelectOptionGroup, SelectProps } from './components/select';
+export { Skeleton } from './components/skeleton';
+export type { SkeletonProps } from './components/skeleton';
+export { Spinner } from './components/spinner';
+export type { SpinnerProps } from './components/spinner';
 export { Switch } from './components/switch';
 export type { SwitchProps } from './components/switch';
 export {
