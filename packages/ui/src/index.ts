@@ -117,6 +117,8 @@ export { Textarea } from './components/textarea';
 export type { TextareaProps } from './components/textarea';
 export { TextField } from './components/text-field';
 export type { TextFieldProps } from './components/text-field';
+export { Toaster, toast } from './components/toast';
+export type { ToasterProps } from './components/toast';
 export { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './components/tooltip';
 export type {
   TooltipContentProps,

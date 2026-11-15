@@ -84,6 +84,7 @@ import {
   TableRow,
   Textarea,
   TextField,
+  Toaster,
   Tooltip,
   TooltipContent,
   TooltipProvider,
@@ -147,6 +148,26 @@ import {
 
 - `titleAs` sets the title element (default `div`, or `h2` to `h6` when it heads a section).
 - `size="sm"` is for tables, cards and popovers. It is not a live region.
+
+### Toast
+
+```tsx
+// once, e.g. in the Next.js root layout (inside <body>)
+<Toaster />;
+
+// anywhere in client code
+import { toast } from '@org/ui';
+
+toast('Event created', { description: 'Sunday at 9:00' });
+toast.promise(save(), { loading: 'Saving…', success: 'Saved', error: 'Could not save' });
+```
+
+- Mount `<Toaster />` once; call `toast` from client code only. `sonner` is a dependency of `@org/ui`.
+- The theme follows the `.dark` class on `<html>`. With any other mechanism pass `theme="light" | "dark" | "system"`.
+- Localise with `containerAriaLabel` and `toastOptions.closeButtonAriaLabel`. Alt+T focuses the toasts.
+- Toasts are polite and transient: never put essential information in a toast, and never make it the only path to an action.
+- A toast with an action needs `duration: Infinity` plus `closeButton`, or a duration of 10 s or more (WCAG 2.2.1).
+- Persistent or in-context errors belong in an `Alert`. Avoid `richColors`.
 
 ### Skeleton
 

@@ -20,6 +20,7 @@
 | Playground  | Storybook 10 (`@storybook/react-vite`) | addon-a11y, addon-docs, addon-vitest         |
 | Node / pnpm | Node 24 (`.nvmrc`), pnpm workspace     | `engines`: `^22.18 \|\| >=24.11`             |
 | Tables      | `@tanstack/react-table` v9             | headless; DataTable owns a fixed feature set |
+| Toasts      | `sonner` 2                             | wrapped as `Toaster`; `toast` re-exported    |
 
 Pins and reasoning:
 
@@ -81,6 +82,7 @@ packages/ui-rhf/
   (`inputClassName`, `triggerClassName`, `contentClassName`, `checkboxClassName`, `textareaClassName`, `groupClassName`, `itemClassName`,
   `switchClassName`).
 - Unknown props go to the control.
+- Third-party function APIs may be re-exported as-is (`toast`); consumers never import the underlying lib.
 - Support controlled and uncontrolled use: `value`/`defaultValue`/`on*Change`, `checked`/`defaultChecked`.
 - RHF-readiness contract: always pass through `name`, `id`, `onBlur`, `disabled`, `required`
   (and `ref`) to the control.
@@ -109,6 +111,7 @@ Form controls (TextField, Textarea, Select, Autocomplete, Checkbox, RadioGroup, 
 - No axe violations: `pnpm check:stories` renders every story in headless Chromium (Vitest browser mode via `@storybook/addon-vitest`) and fails on any violation (`a11y.test = 'error'`). It is a smoke check of stories, not a unit-test suite: do not add `*.test.ts` files. Opting a story out (`a11y.test: 'todo'`/`'off'`) needs a comment with the reason.
 - Scrollable regions without focusable content need a keyboard-focusable labelled container (Table `scrollLabel`).
 - Alert has no implicit role: static alerts on page load get none; inserted urgent messages `role="alert"`, polite ones `role="status"` in an already-mounted region. EmptyState is not a live region.
+- Toasts are polite and transient: no essential info, never the only path to an action. Toasts with actions use `duration: Infinity` + `closeButton` or last 10 s or more (WCAG 2.2.1); persistent or in-context errors use Alert.
 - Loading uses `aria-busy` and blocks interaction.
 - Spinner has `role="status"` + label; inside a control that already has `aria-busy` (Button) it is `aria-hidden`. Skeletons are `aria-hidden`; pair them with `aria-busy` on the container and a status text. Live regions (`role="status"`) stay mounted; change their text instead of mounting them with content.
 - Never nest interactive elements (Chip uses sibling buttons).
