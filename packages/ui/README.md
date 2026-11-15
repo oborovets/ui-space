@@ -38,6 +38,11 @@ import {
   AlertDescription,
   AlertTitle,
   Autocomplete,
+  Avatar,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarGroupCount,
+  AvatarImage,
   Badge,
   Button,
   Card,
@@ -91,6 +96,10 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
   Textarea,
   TextField,
   Toaster,
@@ -118,6 +127,20 @@ import {
 ```tsx
 <Chip label="React" selected={on} onClick={toggle} onDelete={remove} deleteLabel="Remove React" />
 ```
+
+### Avatar
+
+```tsx
+<Avatar label="Jane Doe">
+  <AvatarImage src="/jane.png" />
+  <AvatarFallback>JD</AvatarFallback>
+</Avatar>
+
+<Avatar><AvatarFallback>JD</AvatarFallback></Avatar> <span>Jane Doe</span>
+```
+
+- With `label` the avatar is `role="img"` named by it. Without `label` it is decorative (`aria-hidden`); use that when the name is visible next to it. `AvatarImage` `alt` defaults to `''`.
+- `size`: `sm`, `default`, `lg`. `AvatarGroup` overlaps avatars; add sr-only context in `AvatarGroupCount` (`+3<span className="sr-only"> more people</span>`).
 
 ### Badge
 
@@ -304,6 +327,23 @@ directions.
 ```tsx
 <Switch label="Newsletter" size="sm" checked={on} onCheckedChange={setOn} />
 ```
+
+### Tabs
+
+```tsx
+<Tabs defaultValue="account">
+  <TabsList aria-label="Settings">
+    <TabsTrigger value="account">Account</TabsTrigger>
+    <TabsTrigger value="password">Password</TabsTrigger>
+  </TabsList>
+  <TabsContent value="account">…</TabsContent>
+  <TabsContent value="password">…</TabsContent>
+</Tabs>
+```
+
+- Controlled with `value` / `onValueChange`; `orientation="vertical"`, `activationMode="manual"` and `TabsList variant="line"` are supported.
+- Label the tablist (`aria-label`) when the page has several or no visible heading names it. Panels stay focusable.
+- Many tabs: no built-in scroll buttons; pass `className="max-w-full justify-start overflow-x-auto"` to `TabsList`.
 
 ### Table
 

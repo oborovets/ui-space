@@ -118,6 +118,8 @@ Form controls (TextField, Textarea, Select, Autocomplete, Checkbox, RadioGroup, 
 - Loading uses `aria-busy` and blocks interaction.
 - Spinner has `role="status"` + label; inside a control that already has `aria-busy` (Button) it is `aria-hidden`. Skeletons are `aria-hidden`; pair them with `aria-busy` on the container and a status text. Live regions (`role="status"`) stay mounted; change their text instead of mounting them with content.
 - Never nest interactive elements (Chip uses sibling buttons).
+- Tabs: label the tablist when ambiguous; panels stay focusable (do not remove `tabIndex`). `activationMode="manual"` when switching panels is expensive.
+- Avatar: `label` gives it `role="img"` + name; without `label` it is decorative (`aria-hidden`); never rely on the image `alt`.
 - Badges never carry meaning by colour alone. Count badges include context in sr-only text.
 - Separators are decorative by default; use `decorative={false}` only between distinct content groups.
 - Menus (`DropdownMenu`) are for actions/options, not navigation trees; icon-only menu triggers need `aria-label` (row actions: include the row name).
@@ -165,6 +167,7 @@ Form controls (TextField, Textarea, Select, Autocomplete, Checkbox, RadioGroup, 
 - Public AlertDialog parts, Sheet/Drawer.
 - `--success`/`--warning`/`--info` tokens + matching Alert/Toast variants; public `Empty*` compound parts.
 - Tooltip convenience prop, PopoverHeader/Title/Description; Autocomplete multi-select and option groups; others as needed.
+- `AvatarBadge` (status needs a text alternative) and Tabs scroll buttons / overflow menu.
 - Badge sizes and the upstream `ghost` / `link` variants.
 - DataTable: per-column filters, shift-range selection, column pinning/resizing.
 

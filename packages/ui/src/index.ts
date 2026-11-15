@@ -2,6 +2,20 @@ export { Alert, AlertDescription, AlertTitle } from './components/alert';
 export type { AlertDescriptionProps, AlertProps, AlertTitleProps } from './components/alert';
 export { Autocomplete } from './components/autocomplete';
 export type { AutocompleteOption, AutocompleteProps } from './components/autocomplete';
+export {
+  Avatar,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarGroupCount,
+  AvatarImage,
+} from './components/avatar';
+export type {
+  AvatarFallbackProps,
+  AvatarGroupCountProps,
+  AvatarGroupProps,
+  AvatarImageProps,
+  AvatarProps,
+} from './components/avatar';
 export { Badge, badgeVariants } from './components/badge';
 export type { BadgeProps } from './components/badge';
 export { Button, buttonVariants } from './components/button';
@@ -135,6 +149,13 @@ export type {
   TableProps,
   TableRowProps,
 } from './components/table';
+export { Tabs, TabsContent, TabsList, TabsTrigger } from './components/tabs';
+export type {
+  TabsContentProps,
+  TabsListProps,
+  TabsProps,
+  TabsTriggerProps,
+} from './components/tabs';
 export { Textarea } from './components/textarea';
 export type { TextareaProps } from './components/textarea';
 export { TextField } from './components/text-field';
