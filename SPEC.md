@@ -71,6 +71,7 @@ packages/ui-rhf/
 - Primitives are internal and never exported from `index.ts`.
 - Compound components with public parts (e.g. Table) wrap each primitive part in `components/<name>/`; primitives are still never re-exported directly.
 - `components/` wraps primitives into the public, field-aware API.
+- Components without Radix behaviour (Alert, Badge, Card, Breadcrumb) may be vendored directly into `components/<name>/<name>.tsx` with the header and a _Local edits_ note. Radix-backed parts are vendored into `primitives/` and wrapped.
 
 ## 5. Component API rules
 
@@ -89,7 +90,9 @@ packages/ui-rhf/
 - Boolean props have no `is` prefix (`loading`, `error`, `selected`).
 - Variants use `cva`; export `<name>Variants` only when useful to consumers.
 - Every part carries a `data-slot` attribute.
-- Overlay parts (Popover, Tooltip, Dialog, DropdownMenu): root parts render no DOM. `className`/`ref` on a `*Content` part target the portalled content element (the portal renders no DOM). Overlay parts are thin wrappers of primitive parts and keep upstream prop names and defaults.
+- Title parts of compound components (`AlertTitle`, `CardTitle`) render a `div` and accept `asChild` to render a heading. Convenience components with a `title` prop (EmptyState) use `titleAs`. `DialogTitle` is always a heading.
+- Badge vs Chip: `Badge` is a static label (status, count, category; `asChild` only for a link). `Chip` is for interactive tokens (toggle via `onClick`/`selected`, removal via `onDelete`). Both share variant names and colours. Use Badge for anything non-interactive.
+- Overlay parts (Popover, Tooltip, Dialog, DropdownMenu): root parts render no DOM. `className`/`ref` on a `*Content` part target the portalled content element (the portal renders no DOM). Overlay parts are thin wrappers of primitive parts and keep upstream prop names and defaults. Radix-backed structural parts (Tabs, Avatar, Separator) are also thin wrappers keeping upstream prop names and defaults.
 
 ## 6. Field pattern
 
@@ -115,6 +118,8 @@ Form controls (TextField, Textarea, Select, Autocomplete, Checkbox, RadioGroup, 
 - Loading uses `aria-busy` and blocks interaction.
 - Spinner has `role="status"` + label; inside a control that already has `aria-busy` (Button) it is `aria-hidden`. Skeletons are `aria-hidden`; pair them with `aria-busy` on the container and a status text. Live regions (`role="status"`) stay mounted; change their text instead of mounting them with content.
 - Never nest interactive elements (Chip uses sibling buttons).
+- Badges never carry meaning by colour alone. Count badges include context in sr-only text.
+- Separators are decorative by default; use `decorative={false}` only between distinct content groups.
 - Menus (`DropdownMenu`) are for actions/options, not navigation trees; icon-only menu triggers need `aria-label` (row actions: include the row name).
 - Every dialog has a `DialogTitle` (visually hidden if needed); destructive or irreversible confirmations use `ConfirmDialog` (`role="alertdialog"`).
 - Tooltips are supplementary: no essential info only in a tooltip, icon-only triggers still need `aria-label`. Popover content (`role="dialog"`) needs `aria-label`/`aria-labelledby`.
@@ -160,6 +165,7 @@ Form controls (TextField, Textarea, Select, Autocomplete, Checkbox, RadioGroup, 
 - Public AlertDialog parts, Sheet/Drawer.
 - `--success`/`--warning`/`--info` tokens + matching Alert/Toast variants; public `Empty*` compound parts.
 - Tooltip convenience prop, PopoverHeader/Title/Description; Autocomplete multi-select and option groups; others as needed.
+- Badge sizes and the upstream `ghost` / `link` variants.
 - DataTable: per-column filters, shift-range selection, column pinning/resizing.
 
 ## 13. `@org/ui-rhf`

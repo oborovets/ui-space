@@ -38,7 +38,15 @@ import {
   AlertDescription,
   AlertTitle,
   Autocomplete,
+  Badge,
   Button,
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
   Checkbox,
   Chip,
   ConfirmDialog,
@@ -71,6 +79,7 @@ import {
   PopoverTrigger,
   RadioGroup,
   Select,
+  Separator,
   Skeleton,
   Spinner,
   Switch,
@@ -109,6 +118,17 @@ import {
 ```tsx
 <Chip label="React" selected={on} onClick={toggle} onDelete={remove} deleteLabel="Remove React" />
 ```
+
+### Badge
+
+```tsx
+<Badge variant="secondary">Draft</Badge>
+<Badge>3<span className="sr-only"> unread messages</span></Badge>
+<Badge asChild><a href="/changelog">What's new</a></Badge>
+```
+
+- `Badge` is a static label (status, count, category); `asChild` only to render it as a link. Use `Chip` for tokens that toggle or can be removed.
+- Variants: `default`, `secondary`, `destructive`, `outline` (same colours as `Chip`). Never rely on colour alone; add context in sr-only text for counts.
 
 ### Spinner
 
@@ -168,6 +188,38 @@ toast.promise(save(), { loading: 'Saving…', success: 'Saved', error: 'Could no
 - Toasts are polite and transient: never put essential information in a toast, and never make it the only path to an action.
 - A toast with an action needs `duration: Infinity` plus `closeButton`, or a duration of 10 s or more (WCAG 2.2.1).
 - Persistent or in-context errors belong in an `Alert`. Avoid `richColors`.
+
+### Card
+
+```tsx
+<Card className="w-80">
+  <CardHeader>
+    <CardTitle asChild>
+      <h3>Project Alpha</h3>
+    </CardTitle>
+    <CardDescription>Updated 2 hours ago</CardDescription>
+    <CardAction>
+      <Button variant="outline" size="sm">
+        Edit
+      </Button>
+    </CardAction>
+  </CardHeader>
+  <CardContent>…</CardContent>
+  <CardFooter>…</CardFooter>
+</Card>
+```
+
+- `CardTitle` renders a `div`; pass `asChild` to render a heading element.
+- For a divider add `className="border-b"` to `CardHeader` or `className="border-t"` to `CardFooter`.
+
+### Separator
+
+```tsx
+<Separator className="my-4" />
+<Separator orientation="vertical" decorative={false} />
+```
+
+- Decorative by default (`role="none"`). Pass `decorative={false}` for a semantic `role="separator"` between distinct content groups.
 
 ### Skeleton
 

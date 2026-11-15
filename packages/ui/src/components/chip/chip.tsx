@@ -4,6 +4,7 @@ import type * as React from 'react';
 
 import { cn } from '../../lib/cn';
 
+// Variant colours are mirrored by `badgeVariants` in `../badge/badge.tsx`; keep them in sync.
 const chipVariants = cva(
   'inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border border-transparent font-medium whitespace-nowrap transition-[color,box-shadow] outline-none has-[button:focus-visible]:border-ring has-[button:focus-visible]:ring-[3px] has-[button:focus-visible]:ring-ring/50 data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0',
   {
