@@ -28,6 +28,15 @@ pnpm monorepo for `@org/ui`, a React 19 component library built on shadcn/ui (Ra
 
 Requires Node >= 20.19 and pnpm (see `packageManager`). A project-local `.npmrc` pins the public npm registry.
 
+> **Private registry in `~/.npmrc`?** pnpm resolves the `packageManager` field with your
+> user-level npm config before it reads the project `.npmrc`. If your global config points
+> at a private registry with an expired token (e.g. AWS CodeArtifact → `E401`), either
+> refresh the token or run pnpm with the user config disabled:
+>
+> ```bash
+> NPM_CONFIG_USERCONFIG=/dev/null pnpm install
+> ```
+
 ## Docs
 
 - [SPEC.md](./SPEC.md): library rules and conventions
