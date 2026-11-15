@@ -6,6 +6,18 @@ export { Checkbox } from './components/checkbox';
 export type { CheckboxProps } from './components/checkbox';
 export { Chip, chipVariants } from './components/chip';
 export type { ChipProps } from './components/chip';
+export { DataTable, createDataTableColumnHelper } from './components/data-table';
+export type {
+  DataTableColumnDef,
+  DataTableColumnMeta,
+  DataTableColumnVisibilityState,
+  DataTableLabels,
+  DataTablePaginationState,
+  DataTableProps,
+  DataTableRowSelectionState,
+  DataTableSortingState,
+  DataTableToolbarContext,
+} from './components/data-table';
 export { RadioGroup } from './components/radio-group';
 export type { RadioGroupOption, RadioGroupProps } from './components/radio-group';
 export { Select } from './components/select';

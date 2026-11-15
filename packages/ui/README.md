@@ -175,6 +175,77 @@ Composable parts: `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`
   `scope="row"` for row headers.
 - `className` targets the scroll container; `tableClassName` targets the `<table>` (unlike shadcn).
 
+### DataTable
+
+Sortable, paginated table built on TanStack Table v9 with a fixed feature set: sorting, pagination, row
+selection, column visibility and a global (search) filter. It is built from the `Table` parts.
+
+```tsx
+import { DataTable, createDataTableColumnHelper } from '@org/ui';
+
+type Person = { id: string; name: string; age: number };
+
+// Module scope: `columns` and `data` must be stable (module constants, state or `useMemo`).
+const h = createDataTableColumnHelper<Person>();
+const columns = h.columns([
+  h.accessor('name', { header: 'Name' }),
+  h.accessor('age', { header: 'Age', meta: { align: 'end' } }),
+]);
+
+<DataTable
+  columns={columns}
+  data={people}
+  getRowId={(row) => row.id}
+  caption="People"
+  enableGlobalFilter
+  enableColumnVisibility
+  enableRowSelection
+/>;
+```
+
+- Every table needs a `caption` or an `aria-label` (the label goes to the `<table>`, not to the root element).
+- Sorting is on by default and cycles ascending, descending, none. `enableMultiSort` allows Shift+click multi-sort.
+- Pagination is on by default (`pageSizeOptions` default `[10, 20, 50, 100]`); `enablePagination={false}` shows all rows.
+- `sorting`, `pagination`, `rowSelection`, `columnVisibility` and `globalFilter` are each controlled
+  (`value` + `on…Change`) or uncontrolled (`default…`). Callbacks receive values, not updaters.
+- Column `meta`: `label` (name in the column menu), `align` (`'start' | 'center' | 'end'`), `headerClassName`,
+  `cellClassName`.
+- `loading` marks the table busy (`aria-busy`), dims and disables the rows and the pager, and shows skeleton rows
+  when there are no rows yet. `emptyState` replaces the "No results." message.
+- `density`, `striped`, `stickyHeader`, `scrollLabel` and `tableClassName` are passed to `Table`.
+
+**Server mode.** Set `manual`, pass `rowCount` and control `pagination`, `sorting` and `globalFilter`. `data` is the
+current page, already sorted and filtered by the server. Put all three states in your fetch key, debounce the search
+on your side, and note that the page index resets to 0 when sorting or the search text changes.
+
+```tsx
+<DataTable
+  columns={columns}
+  data={page.rows}
+  manual
+  rowCount={page.total}
+  loading={isFetching}
+  sorting={sorting}
+  onSortingChange={setSorting}
+  pagination={pagination}
+  onPaginationChange={setPagination}
+  globalFilter={search}
+  onGlobalFilterChange={setSearch}
+  enableGlobalFilter
+  aria-label="People"
+/>
+```
+
+**Selection.** `enableRowSelection` (or a per-row predicate) prepends a checkbox column. Pass `getRowId` so the
+selection survives re-fetches, and `selectRowLabel` (stable reference) for row-specific checkbox names. The
+`toolbar` render prop receives `{ selectedRows, selectedRowIds, clearSelection }`; `selectedRows` only contains
+loaded rows, while `selectedRowIds` also spans other server pages.
+
+**Labels.** `labels` overrides any of the English strings (`search`, `columns`, `selectAll`, `pageInfo`,
+`selectedCount`, `noResults`, …); the function labels receive numbers, e.g. `pageInfo: (page, count) => …`.
+
+Known limits: no shift-range selection, no per-column filter UI, no column resizing or pinning.
+
 ### Autocomplete
 
 ```tsx

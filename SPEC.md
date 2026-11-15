@@ -11,14 +11,15 @@
 
 ## 2. Tech stack and versions
 
-| Tool        | Version                                | Notes                                |
-| ----------- | -------------------------------------- | ------------------------------------ |
-| React       | 19 only                                | `ref` is a prop, no `forwardRef`     |
-| Tailwind    | v4 (CSS-first)                         | consumers must use Tailwind v4       |
-| Radix       | unified `radix-ui` package             | as in shadcn new-york-v4             |
-| Build       | tsdown (Rolldown)                      | ESM only, `.d.ts` emitted            |
-| Playground  | Storybook 10 (`@storybook/react-vite`) | addon-a11y, addon-docs, addon-vitest |
-| Node / pnpm | Node 24 (`.nvmrc`), pnpm workspace     | `engines`: `^22.18 \|\| >=24.11`     |
+| Tool        | Version                                | Notes                                        |
+| ----------- | -------------------------------------- | -------------------------------------------- |
+| React       | 19 only                                | `ref` is a prop, no `forwardRef`             |
+| Tailwind    | v4 (CSS-first)                         | consumers must use Tailwind v4               |
+| Radix       | unified `radix-ui` package             | as in shadcn new-york-v4                     |
+| Build       | tsdown (Rolldown)                      | ESM only, `.d.ts` emitted                    |
+| Playground  | Storybook 10 (`@storybook/react-vite`) | addon-a11y, addon-docs, addon-vitest         |
+| Node / pnpm | Node 24 (`.nvmrc`), pnpm workspace     | `engines`: `^22.18 \|\| >=24.11`             |
+| Tables      | `@tanstack/react-table` v9             | headless; DataTable owns a fixed feature set |
 
 Pins and reasoning:
 
@@ -146,6 +147,7 @@ Form controls (TextField, Textarea, Select, Autocomplete, Checkbox, RadioGroup, 
 ## 12. Future
 
 - Public Popover; Autocomplete multi-select and option groups; others as needed.
+- DataTable: per-column filters, shift-range selection, column pinning/resizing.
 
 ## 13. `@org/ui-rhf`
 

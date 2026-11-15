@@ -1,7 +1,7 @@
 # Tasks
 
 <!-- one line per task, newest on top -->
-- [ ] 2026-11-15 Table + DataTable — in development (step 1)
+- [x] 2026-11-15 Table + DataTable — done
 - [x] 2026-11-15 Release plumbing and CI — done
 - [x] 2026-11-15 Track CLAUDE.md + .claude/, document registry workaround — done
 - [x] 2026-11-15 @org/ui-rhf react-hook-form bindings — done
