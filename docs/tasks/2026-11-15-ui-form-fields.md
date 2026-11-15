@@ -20,3 +20,7 @@
 - Switch error border lost to `data-[state=unchecked]:border-muted-foreground` → added `aria-invalid:data-[state=unchecked]:border-destructive` in `primitives/switch.tsx`.
 - Browser check: NativeForm submits all 7 fields; Autocomplete ArrowDown opens, focus to search, filter "ukr", Enter selects + focus back to trigger, popover = trigger width, dark Open story readable; RadioGroup ref focus lands on checked radio, labelled by "Plan".
 - Not verified: per-story a11y addon panel, Firefox behaviour.
+
+## 2026-11-15 — Done
+- Acceptance criteria met except per-story a11y panel / Firefox (not verified).
+- Commit: 2ba10d5 on `feat/ui-form-fields`.
