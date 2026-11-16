@@ -26,16 +26,7 @@
 ## 2026-11-16 — Deployed (main session)
 - User connected Neon via the Vercel site (DATABASE_URL present for Production/Preview). Added `.vercelignore` (no .env*, .pglite, build output) — 6dd96e3.
 - `vercel deploy --prod`: READY at https://family-budget-sigma-indol.vercel.app (fra1). Migrations ran in the build; first demo reset via cron route → 152 transactions; unauthenticated cron → 401.
-- Browser: dashboard with demo data, desktop sidebar renders.
+- Browser: dashboard with demo data, desktop sidebar renders; "Try the demo" signs in. Seen once: the first dashboard render after a cold start showed zeros; not reproduced on reload or a second sign-in.
 
 ## 2026-11-16 — Done
 - Acceptance criteria met: yes. Branch not yet merged into main.
-
-## 2026-11-16 — Deployed (main session)
-- User added Neon via the Vercel site; `DATABASE_URL` present. Added `.vercelignore` (6dd96e3) so `.env*`, `.pglite`, build output are never uploaded.
-- `vercel deploy --prod`: build applied migrations ("migrations applied successfully"); production URL https://family-budget-sigma-indol.vercel.app.
-- First demo reset via cron route: 200, 152 transactions. Browser: "Try the demo" signs in; dashboard KPIs, limit alerts and transactions match the local seed.
-- Seen once: the very first dashboard render after demo sign-in showed zeros (cold start); not reproduced on reload or second sign-in.
-
-## 2026-11-16 — Done
-- Acceptance criteria met: yes
