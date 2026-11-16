@@ -1,15 +1,13 @@
 'use client';
 
-import { cn } from '@org/ui/utils';
 import { useLocale, useTranslations } from 'next-intl';
 
-import { CategoryIcon } from '@/components/categories/category-icon';
-import { MemberAvatar } from '@/components/members/member-avatar';
+import { CategoryTile } from '@/components/categories/category-tile';
 import { MoneyText } from '@/components/shared/money-text';
 import { TransactionRowActions } from '@/components/transactions/transaction-row-actions';
 import { useTransactionSheet } from '@/components/transactions/transaction-sheet-provider';
 import { defaultLocale, isLocale } from '@/i18n/config';
-import { dotClass, parseChartColor } from '@/lib/colors';
+import { parseChartColor } from '@/lib/colors';
 import { categoryLabel } from '@/lib/display';
 import { formatDate } from '@/lib/format';
 import type { TransactionRow } from '@/server/queries/transactions';
@@ -45,31 +43,21 @@ export function TransactionList({
       <li key={row.id} className="flex items-center gap-0 pr-1">
         <button
           type="button"
-          className="flex min-h-14 min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-2 text-left hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+          className="flex min-h-14 min-w-0 flex-1 items-center gap-3 rounded-md px-2 py-2 text-left hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
           onClick={() => {
             openEdit(row);
           }}
         >
-          <span
-            className={cn(
-              'flex size-9 shrink-0 items-center justify-center rounded-full text-white',
-              dotClass[color],
-            )}
-          >
-            <CategoryIcon icon={row.category.icon} className="size-5" />
-          </span>
+          <CategoryTile
+            icon={row.category.icon}
+            color={color}
+            badge={{ name: row.member.name, color: parseChartColor(row.member.color) }}
+          />
           <span className="flex min-w-0 flex-1 flex-col">
             <span className="line-clamp-2 font-medium break-words">{label}</span>
-            <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
-              <MemberAvatar
-                name={row.member.name}
-                color={parseChartColor(row.member.color)}
-                size="sm"
-              />
-              <span className="truncate">
-                {row.member.name}
-                {row.note ? ` · ${row.note}` : ''}
-              </span>
+            <span className="truncate text-sm text-muted-foreground">
+              {row.member.name}
+              {row.note ? ` · ${row.note}` : ''}
             </span>
           </span>
           <span className="text-sm font-medium">

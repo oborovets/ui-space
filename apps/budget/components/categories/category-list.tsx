@@ -1,16 +1,14 @@
 'use client';
 
 import { Badge, Button, Tabs, TabsContent, TabsList, TabsTrigger, toast } from '@org/ui';
-import { cn } from '@org/ui/utils';
 import { Plus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useRef, useState } from 'react';
 
 import { CategoryFormDialog } from '@/components/categories/category-form-dialog';
 import type { CategoryFormTarget } from '@/components/categories/category-form-dialog';
-import { CategoryIcon } from '@/components/categories/category-icon';
+import { CategoryTile } from '@/components/categories/category-tile';
 import { RowMenu } from '@/components/shared/row-menu';
-import { dotClass } from '@/lib/colors';
 import type { ChartColor } from '@/lib/colors';
 import { categoryLabel } from '@/lib/display';
 import { setCategoryArchivedAction } from '@/server/actions/categories';
@@ -53,14 +51,7 @@ export function CategoryList({ categories }: Readonly<{ categories: readonly Cat
       <ul className="divide-y rounded-lg border">
         {items.map((category) => (
           <li key={category.id} className="flex items-center gap-3 px-4 py-2">
-            <span
-              className={cn(
-                'flex size-9 shrink-0 items-center justify-center rounded-full text-white',
-                dotClass[category.color],
-              )}
-            >
-              <CategoryIcon icon={category.icon} className="size-5" />
-            </span>
+            <CategoryTile icon={category.icon} color={category.color} />
             <span className="min-w-0 flex-1 truncate font-medium">{label(category)}</span>
             {category.archived ? (
               <Badge variant="secondary">{t('categories.archived')}</Badge>
