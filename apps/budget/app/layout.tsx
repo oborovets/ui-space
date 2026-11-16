@@ -12,7 +12,10 @@ import './globals.css';
 
 export async function generateMetadata(): Promise<Metadata> {
   const appName = (await getTranslations('common'))('appName');
-  return { title: { default: appName, template: `%s · ${appName}` } };
+  return {
+    title: { default: appName, template: `%s · ${appName}` },
+    appleWebApp: { capable: true, title: 'Budget', statusBarStyle: 'default' },
+  };
 }
 
 export const viewport: Viewport = {

@@ -206,6 +206,7 @@ export function TransactionForm({
           control={control}
           name="occurredOn"
           label={t('transactions.date')}
+          placeholder={t('common.select')}
           locale={locale === 'uk' ? dateLocaleUk : dateLocaleEnUS}
           max={maxDate()}
           required
@@ -214,6 +215,7 @@ export function TransactionForm({
           control={control}
           name="categoryId"
           label={t('transactions.category')}
+          placeholder={t('common.select')}
           options={categoryOptions}
           required
         />
@@ -221,6 +223,7 @@ export function TransactionForm({
           control={control}
           name="memberId"
           label={t('transactions.member')}
+          placeholder={t('common.select')}
           options={memberOptions}
           required
         />

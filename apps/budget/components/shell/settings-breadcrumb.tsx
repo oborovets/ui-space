@@ -13,7 +13,7 @@ export async function SettingsBreadcrumb({ current }: Readonly<{ current: string
   const t = await getTranslations();
 
   return (
-    <Breadcrumb aria-label={t('nav.mainNavLabel')} className="pb-2">
+    <Breadcrumb aria-label={t('nav.breadcrumbLabel')} className="pb-2">
       <BreadcrumbList>
         <BreadcrumbItem>
           <BreadcrumbLink asChild>

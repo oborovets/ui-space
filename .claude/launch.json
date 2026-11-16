@@ -43,6 +43,17 @@
         "--filter=portfolio..."
       ],
       "port": 3000
+    },
+    {
+      "name": "budget",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "turbo",
+        "run",
+        "dev",
+        "--filter=budget..."
+      ],
+      "port": 3001
     }
   ]
 }

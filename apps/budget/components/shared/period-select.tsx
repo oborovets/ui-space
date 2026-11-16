@@ -61,6 +61,7 @@ export function PeriodSelect({
         <div className="grid grid-cols-2 gap-3">
           <DatePicker
             label={t('period.from')}
+            placeholder={t('common.select')}
             locale={datePickerLocale}
             value={value.from ?? ''}
             max={value.to}
@@ -70,6 +71,7 @@ export function PeriodSelect({
           />
           <DatePicker
             label={t('period.to')}
+            placeholder={t('common.select')}
             locale={datePickerLocale}
             value={value.to ?? ''}
             min={value.from}

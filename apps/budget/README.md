@@ -1,0 +1,85 @@
+# Family Budget (`apps/budget`)
+
+A private, mobile-first, installable (PWA) family budget app. Next.js 16 (App Router), Postgres +
+Drizzle, Better Auth (email and password, one account per family), next-intl (uk / en), dark mode.
+All UI comes from `@org/ui` and `@org/ui-rhf`.
+
+## Requirements
+
+- Node 24 (`.nvmrc`) and pnpm 12.
+- No Docker and no cloud account: the local database is [PGlite](https://pglite.dev) served over TCP.
+
+## Setup
+
+```bash
+pnpm install                      # from the repo root
+cd apps/budget
+cp .env.example .env.local        # then set BETTER_AUTH_SECRET (openssl rand -base64 32)
+pnpm dev                          # PGlite on :54320 + Next.js on :3001
+```
+
+In a second terminal, from `apps/budget`:
+
+```bash
+pnpm db:migrate                   # create the tables
+pnpm db:seed                      # demo account, members, limits and ~150 transactions
+```
+
+Open <http://localhost:3001>. `pnpm dev` and the `db:*` scripts read `.env.local` (Next.js loads it
+itself; `drizzle.config.ts` and the seed script load it explicitly). From the repo root you can run
+`pnpm turbo run dev --filter=budget...`; keep the variables in `.env.local` so Turborepo's strict
+environment mode does not hide them.
+
+### Demo account
+
+| Email               | Password    |
+| ------------------- | ----------- |
+| `demo@budget.local` | `demo12345` |
+
+Re-running `pnpm db:seed` recreates the demo account with fresh data. Sign up creates a new family
+with one member (your name) and the 21 default categories.
+
+## Scripts
+
+| Script                         | What it does                                                     |
+| ------------------------------ | ---------------------------------------------------------------- |
+| `pnpm dev`                     | PGlite server (`.pglite`, port 54320) + `next dev --port 3001`   |
+| `pnpm dev:next`                | Only Next.js, for when `DATABASE_URL` points to another database |
+| `pnpm db:server`               | Only the PGlite server                                           |
+| `pnpm db:generate`             | Generate a migration from `server/db/schema.ts`                  |
+| `pnpm db:migrate`              | Apply migrations (needs the database running)                    |
+| `pnpm db:seed`                 | Seed the demo data                                               |
+| `pnpm db:studio`               | Drizzle Studio                                                   |
+| `pnpm build` / `pnpm start`    | Production build and server (port 3001)                          |
+| `pnpm typecheck` / `pnpm lint` | Checks                                                           |
+
+`next build` does not need a database or secrets: they are read lazily on first use.
+
+## Environment
+
+| Variable             | Purpose                                                     |
+| -------------------- | ----------------------------------------------------------- |
+| `DATABASE_URL`       | Postgres connection string                                  |
+| `DATABASE_POOL_MAX`  | Pool size: `1` with `pglite-server`, `10` for real Postgres |
+| `BETTER_AUTH_SECRET` | Session signing secret                                      |
+| `BETTER_AUTH_URL`    | Public base URL of the app                                  |
+| `APP_TIME_ZONE`      | Time zone for "today" on the server (default `Europe/Kyiv`) |
+
+## Switching to Neon or Supabase
+
+The app uses `postgres` (postgres.js) with `prepare: false` everywhere, so moving to a hosted
+Postgres only means changing the environment:
+
+1. Set `DATABASE_URL` to the provider's connection string (for Supabase use the transaction pooler).
+2. Set `DATABASE_POOL_MAX` to `10` (or whatever the provider recommends).
+3. Run `pnpm db:migrate` against it, and use `pnpm dev:next` instead of `pnpm dev`.
+
+Set `BETTER_AUTH_URL` to the deployed URL and use a strong `BETTER_AUTH_SECRET`.
+
+## Notes
+
+- **No email verification.** Sign-up signs the user in immediately and the address is never
+  verified. Use an address you control; add a mail provider before exposing the app publicly.
+- Money is stored as integer kopiykas. One account is one family, and every query is scoped by the
+  family of the signed-in user.
+- Installable as a PWA (manifest and generated icons). There is no service worker and no offline mode.

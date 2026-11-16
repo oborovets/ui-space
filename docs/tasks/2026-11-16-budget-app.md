@@ -1,6 +1,6 @@
 # Family budget app (apps/budget)
 
-**Status:** in development
+**Status:** done
 **Request:** Family budget app: analytics dashboard with charts, income/expenses with the family member who owns each transaction. One account per family, members list, default + custom categories, single UAH wallet, monthly limits with warnings, mobile-first, uk/en switcher. Decide technical questions with recommended options; nothing deployed.
 
 ---
@@ -43,3 +43,13 @@
 - Dashboard: URL period filter, 4 KPI cards, donut (with visible list), income/expense bars, by-member bars, balance area (sr-only tables), limit Alerts + progress rows, recent list, EmptyState.
 - Polish: toast offset above bottom nav, `narrowSymbol` currency, 2-line category names, stable `id` tiebreaker, translated title suffix; lint fix in my note transform.
 - Browser at 375px: KPIs, alerts (dining 114%, transport 85%) and all 4 charts render. Minor left for step 5: balance KPI wraps "₴" to a new line; chart tooltip label and value touch.
+- Commit: e23537a
+
+## 2026-11-16 — Step 5 implemented (developer)
+- PWA: manifest, generated icons (192/512/maskable, apple-icon, svg), appleWebApp metadata; README with setup, demo account, DB switch; `budget` launch config.
+- a11y/i18n pass: breadcrumb label, translated placeholders; KPI amounts nowrap.
+- Main session: fixed the tooltip spacing in the library (`gap-4`, patch changeset) instead of the app-side selector workaround.
+- Root typecheck, lint, format, build pass. Not verified: Lighthouse/installability, mutation flows for members/categories/limits through the UI, desktop sidebar visually.
+
+## 2026-11-16 — Done
+- Acceptance criteria met: yes, except the browser-only checks listed above.

@@ -13,6 +13,7 @@ export const uk: typeof en = {
     loading: 'Завантаження',
     appName: 'Сімейний бюджет',
     optional: 'необов’язково',
+    select: 'Оберіть',
   },
   nav: {
     dashboard: 'Огляд',
@@ -20,6 +21,7 @@ export const uk: typeof en = {
     settings: 'Налаштування',
     addTransaction: 'Додати транзакцію',
     mainNavLabel: 'Головна навігація',
+    breadcrumbLabel: 'Навігаційний ланцюжок',
     skipToContent: 'Перейти до вмісту',
   },
   auth: {

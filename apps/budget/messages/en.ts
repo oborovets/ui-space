@@ -11,6 +11,7 @@ export const en = {
     loading: 'Loading',
     appName: 'Family Budget',
     optional: 'optional',
+    select: 'Select',
   },
   nav: {
     dashboard: 'Dashboard',
@@ -18,6 +19,7 @@ export const en = {
     settings: 'Settings',
     addTransaction: 'Add transaction',
     mainNavLabel: 'Main navigation',
+    breadcrumbLabel: 'Breadcrumb',
     skipToContent: 'Skip to content',
   },
   auth: {

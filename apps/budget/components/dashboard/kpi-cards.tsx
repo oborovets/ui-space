@@ -5,6 +5,10 @@ import type { ReactNode } from 'react';
 import { defaultLocale, isLocale } from '@/i18n/config';
 import { formatMoney } from '@/lib/format';
 
+function Money({ children }: Readonly<{ children: ReactNode }>) {
+  return <span className="whitespace-nowrap">{children}</span>;
+}
+
 function Kpi({ title, children }: Readonly<{ title: string; children: ReactNode }>) {
   return (
     <Card>
@@ -13,7 +17,7 @@ function Kpi({ title, children }: Readonly<{ title: string; children: ReactNode 
           <h2 className="text-sm font-medium text-muted-foreground">{title}</h2>
         </CardTitle>
       </CardHeader>
-      <CardContent className="text-xl font-semibold break-words tabular-nums">
+      <CardContent className="text-lg font-semibold tabular-nums lg:text-xl">
         {children}
       </CardContent>
     </Card>
@@ -37,15 +41,21 @@ export async function KpiCards({
 
   return (
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-      <Kpi title={t('balance')}>{formatMoney(balance, locale)}</Kpi>
-      <Kpi title={t('income')}>{formatMoney(income, locale)}</Kpi>
-      <Kpi title={t('expenses')}>{formatMoney(expense, locale)}</Kpi>
+      <Kpi title={t('balance')}>
+        <Money>{formatMoney(balance, locale)}</Money>
+      </Kpi>
+      <Kpi title={t('income')}>
+        <Money>{formatMoney(income, locale)}</Money>
+      </Kpi>
+      <Kpi title={t('expenses')}>
+        <Money>{formatMoney(expense, locale)}</Money>
+      </Kpi>
       <Kpi title={t('topCategory')}>
         {topCategory ? (
           <>
             <span className="block text-base">{topCategory.label}</span>
             <span className="block text-sm font-normal">
-              {formatMoney(topCategory.amount, locale)}
+              <Money>{formatMoney(topCategory.amount, locale)}</Money>
             </span>
           </>
         ) : (
