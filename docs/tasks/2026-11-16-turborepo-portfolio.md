@@ -21,3 +21,4 @@
 
 ## 2026-11-16 — Done
 - Acceptance criteria met: yes. Main session added an empty changeset (library package.json got a `lint` script).
+- Commit: 3f311c3
