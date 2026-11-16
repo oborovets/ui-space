@@ -19,3 +19,9 @@
 - Scaffold: config, full Drizzle schema + first migration, Better Auth (email+password), proxy, next-intl cookie locale, theme cookie, app shell (bottom nav / sidebar), placeholder pages, seed (demo@budget.local / demo12345).
 - Deviations: allowBuilds += @parcel/watcher, @swc/core (install failed without); `getAppTimeZone()` so build needs no env; `agentRules: false`; extra message keys; Add buttons link to /transactions until step 3.
 - Checks pass (typecheck, lint, lint:root, format, build without env); HTTP checks: redirect, sign-up seeds 1 member + 21 categories, sign-in, dark cookie. Browser layout not yet checked.
+- Commit: d5db1f5
+
+## 2026-11-16 — Step 2 implemented (developer)
+- Settings: members (archive instead of delete when used, last-member guard), categories (custom + archive), limits (total + per category upsert), language radio, theme switcher, sign out; seed limits.
+- Deviations: no confirm for archiving (reversible); server errors in a mounted alert region; CategoryIcon via createElement (lint).
+- Checks pass; pages 200 with seeded data, locale cookie switches text. UI mutations not exercised yet → browser pass after step 3.

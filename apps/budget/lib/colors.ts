@@ -25,3 +25,7 @@ export const textClass: Record<ChartColor, string> = {
   'chart-4': 'text-chart-4',
   'chart-5': 'text-chart-5',
 };
+
+export function parseChartColor(value: string): ChartColor {
+  return CHART_COLORS.find((color) => color === value) ?? 'chart-1';
+}
