@@ -1,0 +1,21 @@
+# Family budget app (apps/budget)
+
+**Status:** in development
+**Request:** Family budget app: analytics dashboard with charts, income/expenses with the family member who owns each transaction. One account per family, members list, default + custom categories, single UAH wallet, monthly limits with warnings, mobile-first, uk/en switcher. Decide technical questions with recommended options; nothing deployed.
+
+---
+
+## 2026-11-16 — Planned (planner)
+- Full spec: `docs/tasks/2026-11-16-budget-app.spec.md` (D1–D19 decisions, schema, pages, 5 ordered steps).
+- Stack: Next 16.4.6, Postgres via postgres.js 3.4 + Drizzle 0.45, local PGlite over TCP (no Docker/cloud), Better Auth 1.7 (email+password), next-intl 4.15 cookie locale, cookie theme without next-themes.
+- Mobile bottom nav / desktop sidebar; transactions grouped by day; limits ≥80% warning, ≥100% exceeded; dev on port 3001.
+- Open questions: none (decided by planner per user's instruction).
+- Waits for library wave 5 (Sheet, AmountField, DatePicker, Chart) to be committed; branch `feat/budget-app` from it.
+
+## 2026-11-16 — Started
+- Library wave committed (6a26e2d); branch `feat/budget-app` created. Developer runs step by step (steps 1–5), one commit each.
+
+## 2026-11-16 — Step 1 implemented (developer)
+- Scaffold: config, full Drizzle schema + first migration, Better Auth (email+password), proxy, next-intl cookie locale, theme cookie, app shell (bottom nav / sidebar), placeholder pages, seed (demo@budget.local / demo12345).
+- Deviations: allowBuilds += @parcel/watcher, @swc/core (install failed without); `getAppTimeZone()` so build needs no env; `agentRules: false`; extra message keys; Add buttons link to /transactions until step 3.
+- Checks pass (typecheck, lint, lint:root, format, build without env); HTTP checks: redirect, sign-up seeds 1 member + 21 categories, sign-in, dark cookie. Browser layout not yet checked.

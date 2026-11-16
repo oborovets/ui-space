@@ -14,4 +14,4 @@
 - [x] 2026-11-16 Agent usage guide for @org/ui — done
 - [x] 2026-11-16 Turborepo + apps/portfolio — done
 - [x] 2026-11-16 Library wave 5: Chart, DatePicker, AmountField, Sheet — done
-- [ ] 2026-11-16 Family budget app (apps/budget) — planning
+- [ ] 2026-11-16 Family budget app (apps/budget) — in development (step 1)

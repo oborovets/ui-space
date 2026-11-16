@@ -11,3 +11,5 @@ catalog:
   '@tailwindcss/postcss': 4.3.5
 allowBuilds:
   esbuild: true
+  '@parcel/watcher': true
+  '@swc/core': true

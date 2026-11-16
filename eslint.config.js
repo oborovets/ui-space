@@ -79,6 +79,8 @@ export default tseslint.config(
   {
     files: [
       'apps/*/app/**/{page,layout,not-found,error,global-error,loading,template,default}.tsx',
+      'apps/*/app/**/{manifest,icon,apple-icon,opengraph-image,robots,sitemap}.{ts,tsx}',
+      'apps/*/i18n/request.ts',
     ],
     rules: { 'import-x/no-default-export': 'off' },
   },

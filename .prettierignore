@@ -8,3 +8,5 @@ CLAUDE.md
 .next
 .turbo
 next-env.d.ts
+apps/budget/server/db/migrations
+.pglite
