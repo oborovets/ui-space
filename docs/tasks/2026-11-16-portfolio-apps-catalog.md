@@ -13,3 +13,7 @@
 ## 2026-11-16 — Done
 - Acceptance criteria met: yes
 - Commit: 3460a05
+
+## 2026-11-16 — Deployed (main session)
+- Vercel project `ui-space-portfolio` (rootDirectory `apps/portfolio`, ENABLE_EXPERIMENTAL_COREPACK=1), deployed via CLI with VERCEL_PROJECT_ID (repo root stays linked to family-budget).
+- Live: https://ui-space-portfolio.vercel.app — 200, lists Family Budget with working links. README documents deployed apps and how to deploy each.

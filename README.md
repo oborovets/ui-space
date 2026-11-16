@@ -68,6 +68,23 @@ Requires Node 24 (`nvm use`) and pnpm (see `packageManager`). A project-local `.
   - Install Command: default (pnpm, from the root lockfile and `packageManager`).
   - Ignored Build Step: `npx turbo-ignore --fallback=HEAD^1`.
   - Node version comes from `engines`.
+  - Set `ENABLE_EXPERIMENTAL_COREPACK=1` so Vercel uses the pnpm version from `packageManager`.
+
+Deployed apps (Vercel scope `orests-projects`, deployed with the Vercel CLI from the repo root):
+
+| App                          | Vercel project       | Production URL                               |
+| ---------------------------- | -------------------- | -------------------------------------------- |
+| `apps/portfolio` (all apps)  | `ui-space-portfolio` | https://ui-space-portfolio.vercel.app        |
+| `apps/budget` (demo account) | `family-budget`      | https://family-budget-sigma-indol.vercel.app |
+
+The repo root is linked to `family-budget` (`.vercel/project.json`), so `vercel deploy --prod` deploys the budget app.
+To deploy another app without relinking, pass its project id (from `vercel project inspect <name>`):
+
+```bash
+VERCEL_ORG_ID=<org id from .vercel/project.json> VERCEL_PROJECT_ID=<project id> vercel deploy --prod
+```
+
+When you add an app to the portfolio, also add it to `apps/portfolio/lib/apps.ts` and redeploy the portfolio.
 
 ## Releases
 
