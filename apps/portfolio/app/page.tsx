@@ -81,7 +81,9 @@ export default function HomePage() {
       <header className="mb-8 max-w-2xl">
         <h1 className="text-3xl font-semibold tracking-tight">Apps</h1>
         <p className="mt-2 text-muted-foreground">
-          Apps built on the shared <code>@org/ui</code> component library.
+          A collection of apps I build and keep running. Each card opens the live app, and most have
+          a demo account so you can look around without signing up. New apps will appear here as
+          they ship.
         </p>
       </header>
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
