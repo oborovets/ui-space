@@ -18,3 +18,4 @@
 - [x] 2026-11-16 Transaction row: category tile with member badge — done
 - [x] 2026-11-16 Budget: open the app from a phone on the LAN — done
 - [x] 2026-11-16 Deploy apps/budget to Vercel (demo account) — done
+- [x] 2026-11-16 Rename monorepo to ui-space (trivial) — done

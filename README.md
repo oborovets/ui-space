@@ -1,4 +1,4 @@
-# org-ui workspace
+# ui-space
 
 pnpm + Turborepo monorepo for `@org/ui`, a React 19 component library built on shadcn/ui (Radix, Tailwind v4, cva), and the Next.js apps that consume it.
 
