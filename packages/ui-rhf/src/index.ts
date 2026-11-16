@@ -1,7 +1,11 @@
+export { FormAmountField } from './components/form-amount-field';
+export type { FormAmountFieldProps } from './components/form-amount-field';
 export { FormAutocomplete } from './components/form-autocomplete';
 export type { FormAutocompleteProps } from './components/form-autocomplete';
 export { FormCheckbox } from './components/form-checkbox';
 export type { FormCheckboxProps } from './components/form-checkbox';
+export { FormDatePicker } from './components/form-date-picker';
+export type { FormDatePickerProps } from './components/form-date-picker';
 export { FormRadioGroup } from './components/form-radio-group';
 export type { FormRadioGroupProps } from './components/form-radio-group';
 export { FormSelect } from './components/form-select';

@@ -18,6 +18,7 @@ export type FormControllerProps<
 >;
 
 export type StringFieldValue = string | null | undefined;
+export type NumberFieldValue = number | null | undefined;
 export type BooleanFieldValue = boolean | null | undefined;
 
 type UseFormControllerResult<

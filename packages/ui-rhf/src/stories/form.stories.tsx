@@ -1,13 +1,15 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Button } from '@org/ui';
+import { Button, dateLocaleUk } from '@org/ui';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { z } from 'zod';
 
 import {
+  FormAmountField,
   FormAutocomplete,
   FormCheckbox,
+  FormDatePicker,
   FormRadioGroup,
   FormSelect,
   FormSwitch,
@@ -50,6 +52,8 @@ const schema = z.object({
         .int('Age must be a whole number')
         .min(18, 'You must be 18 or older'),
     ),
+  amount: z.number('Enter an amount').int().min(1, 'Amount must be greater than 0'),
+  date: z.iso.date('Pick a date'),
   bio: z.string().max(200),
   country: z.string().min(1, 'Pick a country'),
   plan: z.enum(['free', 'pro'], { error: 'Choose a plan' }),
@@ -64,6 +68,7 @@ type SchemaOutput = z.output<typeof schema>;
 const schemaDefaults: Partial<SchemaInput> = {
   email: '',
   age: '',
+  date: '',
   bio: '',
   country: '',
   city: '',
@@ -99,6 +104,21 @@ export const ZodSchema: Story = {
       >
         <FormTextField control={control} name="email" label="Email" type="email" required />
         <FormTextField control={control} name="age" label="Age" type="number" required />
+        <FormAmountField
+          control={control}
+          name="amount"
+          label="Amount"
+          currency="UAH"
+          locale="uk-UA"
+          required
+        />
+        <FormDatePicker
+          control={control}
+          name="date"
+          label="Date"
+          placeholder="Pick a date"
+          required
+        />
         <FormTextarea control={control} name="bio" label="Bio" maxLength={200} showCount />
         <FormSelect
           control={control}
@@ -140,6 +160,8 @@ export const ZodSchema: Story = {
 
 type RulesValues = {
   email: string;
+  amount: number | null;
+  date: string;
   bio: string;
   country: string;
   plan: string;
@@ -155,6 +177,8 @@ export const WithRules: Story = {
       mode: 'onTouched',
       defaultValues: {
         email: '',
+        amount: null,
+        date: '',
         bio: '',
         country: '',
         city: '',
@@ -177,6 +201,21 @@ export const WithRules: Story = {
           label="Email"
           type="email"
           rules={{ required: 'Email is required' }}
+        />
+        <FormAmountField
+          control={control}
+          name="amount"
+          label="Amount"
+          currency="UAH"
+          locale="uk-UA"
+          rules={{ required: 'Enter an amount' }}
+        />
+        <FormDatePicker
+          control={control}
+          name="date"
+          label="Date"
+          placeholder="Pick a date"
+          rules={{ required: 'Pick a date' }}
         />
         <FormTextarea
           control={control}
@@ -282,6 +321,62 @@ export const Disabled: Story = {
           Disabled fields (Email, Country) are omitted from the submitted values.
         </p>
         <Button type="submit">Submit</Button>
+        <Output value={submitted} />
+      </form>
+    );
+  },
+};
+
+const categories = [
+  { value: 'food', label: 'Продукти' },
+  { value: 'transport', label: 'Транспорт' },
+  { value: 'home', label: 'Дім' },
+];
+
+type BudgetValues = { amount: number | null; date: string; category: string; note: string };
+
+export const BudgetTransaction: Story = {
+  render: function Render() {
+    const [submitted, setSubmitted] = useState<BudgetValues | null>(null);
+    const { control, handleSubmit } = useForm<BudgetValues>({
+      mode: 'onTouched',
+      defaultValues: { amount: null, date: '', category: '', note: '' },
+    });
+
+    return (
+      <form
+        noValidate
+        className="grid w-80 gap-4"
+        onSubmit={(event) => {
+          void handleSubmit(setSubmitted)(event);
+        }}
+      >
+        <FormAmountField
+          control={control}
+          name="amount"
+          label="Сума"
+          currency="UAH"
+          locale="uk-UA"
+          rules={{ required: 'Введіть суму' }}
+        />
+        <FormDatePicker
+          control={control}
+          name="date"
+          label="Дата"
+          placeholder="Оберіть дату"
+          locale={dateLocaleUk}
+          rules={{ required: 'Оберіть дату' }}
+        />
+        <FormSelect
+          control={control}
+          name="category"
+          label="Категорія"
+          placeholder="Оберіть категорію"
+          options={categories}
+          rules={{ required: 'Оберіть категорію' }}
+        />
+        <FormTextField control={control} name="note" label="Нотатка" />
+        <Button type="submit">Зберегти</Button>
         <Output value={submitted} />
       </form>
     );

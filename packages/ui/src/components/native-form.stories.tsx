@@ -1,9 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 
+import { AmountField } from './amount-field';
 import { Autocomplete } from './autocomplete';
 import { Button } from './button';
 import { Checkbox } from './checkbox';
+import { DatePicker } from './date-picker';
 import { RadioGroup } from './radio-group';
 import { Select } from './select';
 import { Switch } from './switch';
@@ -68,6 +70,15 @@ export const NativeForm: Story = {
           ]}
           required
         />
+        <AmountField
+          name="amount"
+          label="Amount"
+          currency="UAH"
+          locale="uk-UA"
+          defaultValue={12345}
+          required
+        />
+        <DatePicker name="date" label="Date" defaultValue="2026-11-16" required />
         <Button type="submit">Submit</Button>
         <pre data-testid="submitted" className="rounded-md bg-muted p-3 text-xs">
           {submitted ? JSON.stringify(submitted, null, 2) : 'Nothing submitted yet'}

@@ -12,6 +12,6 @@ This app's UI library is `@org/ui` (components) with `@org/ui-rhf` (react-hook-f
 2. Only for a component whose usage is unclear after that, read its section in
    `node_modules/@org/ui/README.md` (search for `### <Component>`). Do not read `dist/` or `.d.ts` files
    unless a prop is still unknown.
-3. Do not add shadcn components or import `radix-ui`, `sonner`, `cmdk` or `@tanstack/react-table`
+3. Do not add shadcn components or import `radix-ui`, `sonner`, `cmdk`, `@tanstack/react-table`, `recharts`, `react-day-picker` or `date-fns`
    directly. If something is missing from the library, say so and build it from library parts in
    `components/` of this app.

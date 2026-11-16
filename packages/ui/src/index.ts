@@ -1,5 +1,7 @@
 export { Alert, AlertDescription, AlertTitle } from './components/alert';
 export type { AlertDescriptionProps, AlertProps, AlertTitleProps } from './components/alert';
+export { AmountField } from './components/amount-field';
+export type { AmountFieldProps } from './components/amount-field';
 export { Autocomplete } from './components/autocomplete';
 export type { AutocompleteOption, AutocompleteProps } from './components/autocomplete';
 export {
@@ -56,6 +58,33 @@ export type {
   CardProps,
   CardTitleProps,
 } from './components/card';
+export {
+  Area,
+  AreaChart,
+  Bar,
+  BarChart,
+  CartesianGrid,
+  ChartContainer,
+  ChartLabel,
+  ChartLegend,
+  ChartLegendContent,
+  ChartTooltip,
+  ChartTooltipContent,
+  LabelList,
+  Line,
+  LineChart,
+  Pie,
+  PieChart,
+  ReferenceLine,
+  XAxis,
+  YAxis,
+} from './components/chart';
+export type {
+  ChartConfig,
+  ChartContainerProps,
+  ChartLegendContentProps,
+  ChartTooltipContentProps,
+} from './components/chart';
 export { Checkbox } from './components/checkbox';
 export type { CheckboxProps } from './components/checkbox';
 export { Chip, chipVariants } from './components/chip';
@@ -74,6 +103,8 @@ export type {
   DataTableSortingState,
   DataTableToolbarContext,
 } from './components/data-table';
+export { DatePicker, dateLocaleEnUS, dateLocaleUk } from './components/date-picker';
+export type { DatePickerLocale, DatePickerProps } from './components/date-picker';
 export {
   Dialog,
   DialogClose,
@@ -141,6 +172,26 @@ export { Select } from './components/select';
 export type { SelectOption, SelectOptionGroup, SelectProps } from './components/select';
 export { Separator } from './components/separator';
 export type { SeparatorProps } from './components/separator';
+export {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from './components/sheet';
+export type {
+  SheetCloseProps,
+  SheetContentProps,
+  SheetDescriptionProps,
+  SheetFooterProps,
+  SheetHeaderProps,
+  SheetProps,
+  SheetTitleProps,
+  SheetTriggerProps,
+} from './components/sheet';
 export { Skeleton } from './components/skeleton';
 export type { SkeletonProps } from './components/skeleton';
 export { Spinner } from './components/spinner';

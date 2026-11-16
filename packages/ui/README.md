@@ -37,6 +37,9 @@ import {
   Alert,
   AlertDescription,
   AlertTitle,
+  AmountField,
+  Area,
+  AreaChart,
   Autocomplete,
   Avatar,
   AvatarFallback,
@@ -44,6 +47,8 @@ import {
   AvatarGroupCount,
   AvatarImage,
   Badge,
+  Bar,
+  BarChart,
   Breadcrumb,
   BreadcrumbEllipsis,
   BreadcrumbItem,
@@ -59,9 +64,17 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
+  CartesianGrid,
+  ChartContainer,
+  ChartLabel,
+  ChartLegend,
+  ChartLegendContent,
+  ChartTooltip,
+  ChartTooltipContent,
   Checkbox,
   Chip,
   ConfirmDialog,
+  DatePicker,
   Dialog,
   DialogClose,
   DialogContent,
@@ -85,13 +98,27 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
   EmptyState,
+  LabelList,
+  Line,
+  LineChart,
+  Pie,
+  PieChart,
   Popover,
   PopoverAnchor,
   PopoverContent,
   PopoverTrigger,
   RadioGroup,
+  ReferenceLine,
   Select,
   Separator,
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
   Skeleton,
   Spinner,
   Switch,
@@ -114,6 +141,8 @@ import {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
+  XAxis,
+  YAxis,
 } from '@org/ui';
 ```
 
@@ -323,6 +352,61 @@ const [accepted, setAccepted] = useState<boolean | 'indeterminate'>(false);
 
 Uncontrolled: `defaultChecked`.
 
+### AmountField
+
+Money input. The value is an integer in minor units (`123456` = 1 234,56 UAH), never a float;
+`null` means empty.
+
+```tsx
+<AmountField
+  label="Сума"
+  currency="UAH"
+  locale="uk-UA"
+  value={amount}
+  onValueChange={setAmount} // number | null, minor units
+  required
+/>
+```
+
+- `currency` is an ISO 4217 code; the symbol, its position (`₴` after the number in `uk-UA`, before it in
+  `en-US`) and the fraction digits come from `Intl`.
+- `locale` defaults to `'en-US'` (deterministic for SSR); pass your UI locale explicitly.
+- While typing, `,` or `.` is the decimal separator and spaces are ignored: `1234,5` and `1234.5` both give
+  `123450`. Text that is not an amount is ignored; on blur the value is formatted for `locale`.
+- `allowNegative` (default `false`) accepts a leading `-`.
+- With `name`, a native form submits the integer string (`"12345"`, empty string when empty) through a hidden
+  input; the visible input has no name. `required` applies to the visible input.
+- The currency is announced through a visually hidden description (`aria-describedby`); the symbol is decorative.
+- `inputMode="decimal"` shows a numeric keypad on mobile. Do not use `TextField type="number"` for money.
+
+### DatePicker
+
+```tsx
+import { DatePicker, dateLocaleUk } from '@org/ui';
+
+<DatePicker
+  label="Дата"
+  placeholder="Оберіть дату"
+  locale={dateLocaleUk}
+  value={date} // 'YYYY-MM-DD' or ''
+  onValueChange={setDate}
+  min="2026-01-01"
+  max="2026-12-31"
+/>;
+```
+
+- The value is an ISO `'YYYY-MM-DD'` string (`''` = no date), never a `Date`; `min` and `max` are inclusive
+  and use the same format. With `name`, a native form submits the string as-is.
+- `locale` defaults to `dateLocaleEnUS`; pass `dateLocaleUk` (both exported from `@org/ui`) for Ukrainian. It
+  sets month and weekday names, the week start (Monday for `uk`) and the translated calendar ARIA labels.
+- `formatOptions` (default `{ dateStyle: 'medium' }`) controls the trigger text; `placeholder` is shown when
+  empty or when the value is not a valid date.
+- The trigger is a combobox that opens a labelled calendar dialog. Focus moves to the selected day; arrows,
+  PageUp / PageDown, Home / End, Enter and Escape work. Selecting a day closes the popover.
+- `onBlur` fires when the trigger loses focus, including when the popover opens (same as Autocomplete).
+- `open` / `defaultOpen` / `onOpenChange` control the popover; `size`, `triggerClassName` and
+  `contentClassName` style it.
+
 ### Textarea
 
 ```tsx
@@ -504,6 +588,66 @@ The Columns control is a dropdown menu with a checkbox item per hideable column.
 
 Known limits: no shift-range selection, no per-column filter UI, no column resizing or pinning.
 
+### Chart
+
+Charts are [Recharts](https://recharts.org) 3 wrapped the shadcn way. Apps never import `recharts`: the
+building blocks are re-exported from `@org/ui` (one Recharts copy for the whole app).
+
+Setup: nothing besides `@org/ui/styles.css`, which defines the categorical palette `--chart-1` to
+`--chart-5` (each at least 3:1 against `--background` in light and dark). Reference colours only through
+the tokens: `config` colours are `var(--chart-N)`, series use `var(--color-<key>)`.
+
+```tsx
+const config = {
+  income: { label: 'Income', color: 'var(--chart-2)' },
+  expense: { label: 'Expense', color: 'var(--chart-5)' },
+} satisfies ChartConfig;
+
+<ChartContainer
+  config={config}
+  label="Income vs expense"
+  description="Monthly totals, last six months"
+>
+  <BarChart data={data}>
+    <CartesianGrid vertical={false} />
+    <XAxis dataKey="month" tickLine={false} axisLine={false} />
+    <ChartTooltip content={<ChartTooltipContent />} />
+    <ChartLegend content={<ChartLegendContent />} />
+    <Bar dataKey="income" fill="var(--color-income)" radius={4} />
+    <Bar dataKey="expense" fill="var(--color-expense)" radius={4} />
+  </BarChart>
+</ChartContainer>;
+```
+
+- `ChartContainer` takes `config` (labels and colours per series key), a required `label` (the chart's
+  accessible name, set as the SVG `title`) and an optional `description` (SVG `desc`). It needs exactly one
+  chart as its child and sizes itself with `className` (default `aspect-video`).
+- `ChartTooltipContent` formats values with `valueFormatter` (default `toLocaleString()`); `ChartTooltip`
+  and `ChartLegend` are the Recharts `Tooltip` and `Legend`.
+- Per-slice colours go in the data: `{ category: 'food', amount: 12400, fill: 'var(--color-food)' }`.
+- Charts animate unless the user prefers reduced motion; never pass `isAnimationActive={true}`.
+
+Budget recipes (all use the same `ChartContainer`):
+
+- Expenses by category (donut): `PieChart` with `<Pie data dataKey nameKey innerRadius={60}>`, a total in the
+  middle via `<ChartLabel content={...} />` and `<ChartLegend content={<ChartLegendContent nameKey="category" />} />`.
+- Income vs expense by month: `BarChart` with two `Bar`s (grouped).
+- Spending by family member: `BarChart layout="vertical"` with `XAxis type="number" hide`, `YAxis type="category"`
+  and a `LabelList` for the values.
+- Balance over time: `LineChart` with one `Line`, or `AreaChart` with one `Area` (`fillOpacity={0.2}`).
+- Ukrainian formatting: `tickFormatter={(value) => new Intl.DateTimeFormat('uk', { month: 'short' }).format(value)}` and
+  `valueFormatter={(value) => new Intl.NumberFormat('uk-UA', { style: 'currency', currency: 'UAH' }).format(Number(value) / 100)}`.
+
+Accessibility rule: a chart is never the only way to get the data. Always add an equivalent text alternative
+next to it: a visible summary, or a `Table` (it may be `sr-only`, with a `TableCaption`, linked through
+`aria-describedby` on the container). Never encode meaning by colour alone (keep the legend with labels),
+and treat tooltips as supplementary. The SVG keeps Recharts' `accessibilityLayer` (focusable, arrow keys).
+
+Re-exported from `@org/ui`: `AreaChart`, `Area`, `BarChart`, `Bar`, `LineChart`, `Line`, `PieChart`, `Pie`,
+`XAxis`, `YAxis`, `CartesianGrid`, `LabelList`, `ReferenceLine`, `ChartLabel` (Recharts `Label`),
+`ChartTooltip`, `ChartLegend`, plus `ChartContainer`, `ChartTooltipContent`, `ChartLegendContent` and the
+`ChartConfig` type. `Cell` is not exported (deprecated).
+
 ### Autocomplete
 
 ```tsx
@@ -628,6 +772,47 @@ Parts: `Dialog`, `DialogTrigger`, `DialogContent`, `DialogHeader`, `DialogFooter
 - Widen the dialog via `className` on `DialogContent` (e.g. `sm:max-w-2xl`).
 - Long content scrolls inside the dialog (max height is the viewport minus 2rem).
 
+### Sheet
+
+A modal panel that slides in from an edge: a side panel (`right`, `left`), a top banner or a mobile
+bottom sheet.
+
+```tsx
+<Sheet>
+  <SheetTrigger asChild>
+    <Button>Add transaction</Button>
+  </SheetTrigger>
+  <SheetContent side="bottom">
+    <SheetHeader>
+      <SheetTitle>Add transaction</SheetTitle>
+      <SheetDescription>Record an income or an expense.</SheetDescription>
+    </SheetHeader>
+    <div className="grid gap-4 px-4">
+      <TextField label="Amount" inputMode="decimal" />
+      <Select label="Category" options={categories} />
+    </div>
+    <SheetFooter>
+      <Button>Save</Button>
+      <SheetClose asChild>
+        <Button variant="outline">Cancel</Button>
+      </SheetClose>
+    </SheetFooter>
+  </SheetContent>
+</Sheet>
+```
+
+Parts: `Sheet`, `SheetTrigger`, `SheetContent`, `SheetHeader`, `SheetFooter`, `SheetTitle`,
+`SheetDescription`, `SheetClose`.
+
+- `side` on `SheetContent`: `'top' | 'right' | 'bottom' | 'left'` (default `'right'`).
+- `SheetTitle` is always required; hide it visually with `className="sr-only"`. Without a
+  `SheetDescription` pass `aria-describedby={undefined}` to `SheetContent`.
+- `showCloseButton` (default `true`) toggles the built-in close button; `closeLabel` (default
+  `'Close'`) is its accessible name, so translate it.
+- Tall content scrolls inside the sheet; the bottom sheet respects the iOS safe area.
+- The slide animation is disabled under `prefers-reduced-motion`.
+- Use `Dialog` for a centred modal and `Sheet` for mobile forms and navigation.
+
 ### ConfirmDialog
 
 ```tsx
@@ -673,8 +858,8 @@ leave `pointer-events: none` on the body.
 
 ## Native forms
 
-With `name`, TextField, Textarea, Select, Autocomplete, Checkbox, RadioGroup and Switch all submit in
-native forms (and honor `required`).
+With `name`, TextField, AmountField, DatePicker, Textarea, Select, Autocomplete, Checkbox, RadioGroup and Switch all submit in
+native forms (and honor `required`). `AmountField` submits integer minor units and `DatePicker` an ISO `YYYY-MM-DD` string.
 
 ## Utilities
 

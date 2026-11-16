@@ -70,6 +70,8 @@ const { control } = useForm<z.input<typeof schema>, unknown, z.output<typeof sch
 | `FormSelect`       | `Select`       | `string \| null \| undefined`  | `value` / `onValueChange`     |
 | `FormRadioGroup`   | `RadioGroup`   | `string \| null \| undefined`  | `value` / `onValueChange`     |
 | `FormAutocomplete` | `Autocomplete` | `string \| null \| undefined`  | `value` / `onValueChange`     |
+| `FormAmountField`  | `AmountField`  | `number \| null \| undefined`  | `value` / `onValueChange`     |
+| `FormDatePicker`   | `DatePicker`   | `string \| null \| undefined`  | `value` / `onValueChange`     |
 | `FormCheckbox`     | `Checkbox`     | `boolean \| null \| undefined` | `checked` / `onCheckedChange` |
 | `FormSwitch`       | `Switch`       | `boolean \| null \| undefined` | `checked` / `onCheckedChange` |
 
@@ -82,6 +84,8 @@ after react-hook-form's handlers. `FormCheckbox` always stores a boolean (`indet
 ## Notes
 
 - **Type-checked `name`**: only with `control`. Inside `FormProvider` without `control`, the form type is unknown and any path is accepted.
+- **Money**: `FormAmountField` stores integer minor units (`number | null`); use `z.number().int()` in the schema (`null` fails with the `z.number` message).
+- **Dates**: `FormDatePicker` stores an ISO `'YYYY-MM-DD'` string (`''` when empty); validate it with `z.iso.date()`.
 - **Numbers**: bind a string field and convert in the schema, for example `z.string().min(1).transform(Number).pipe(z.number().min(18))`. `z.coerce.number()` alone has input type `unknown`, which does not fit a string field.
 - **`required`**: the `*` marker comes from the `required` prop, or from `rules.required` (`true`, a message or `{ value: true }`). With a schema resolver, set the `required` prop yourself.
 - **`noValidate`**: put `noValidate` on the `<form>` so the browser does not show its own messages for `required` controls.
