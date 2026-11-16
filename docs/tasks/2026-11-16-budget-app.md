@@ -53,3 +53,4 @@
 
 ## 2026-11-16 — Done
 - Acceptance criteria met: yes, except the browser-only checks listed above.
+- Commit: dc0d944
