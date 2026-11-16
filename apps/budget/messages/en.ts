@@ -33,6 +33,7 @@ export const en = {
     haveAccount: 'Already have an account?',
     invalidCredentials: 'Invalid email or password.',
     emailTaken: 'An account with this email already exists.',
+    demoLead: 'Just looking around? Skip the sign-up and explore the demo account.',
     tryDemo: 'Try the demo',
     demoHint: 'Demo account: {email}',
     demoUnavailable: 'The demo is not available.',

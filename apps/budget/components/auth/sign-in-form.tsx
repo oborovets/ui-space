@@ -9,13 +9,13 @@ import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import type { z } from 'zod';
 
+import { DemoEntry } from '@/components/auth/demo-entry';
 import { signInSchema } from '@/lib/schemas/auth';
-import { signInAction, signInDemoAction } from '@/server/actions/auth';
+import { signInAction } from '@/server/actions/auth';
 
 export function SignInForm({ next, demoEmail }: Readonly<{ next?: string; demoEmail?: string }>) {
   const t = useTranslations();
   const [error, setError] = useState<string | null>(null);
-  const [demoPending, setDemoPending] = useState(false);
   const schema = useMemo(() => signInSchema((key) => t(key as 'common.save')), [t]);
   const {
     control,
@@ -30,17 +30,6 @@ export function SignInForm({ next, demoEmail }: Readonly<{ next?: string; demoEm
     setError(null);
     const result = await signInAction({ ...values, next });
     if (!result.ok) setError(result.error);
-  }
-
-  async function onDemo() {
-    setError(null);
-    setDemoPending(true);
-    const result = await signInDemoAction();
-    // On success the action redirects; only a failure returns here.
-    if (!result.ok) {
-      setError(result.error);
-      setDemoPending(false);
-    }
   }
 
   return (
@@ -78,22 +67,7 @@ export function SignInForm({ next, demoEmail }: Readonly<{ next?: string; demoEm
       <Button type="submit" loading={isSubmitting}>
         {t('auth.signIn')}
       </Button>
-      {demoEmail ? (
-        <div className="flex flex-col gap-2">
-          <Button
-            type="button"
-            variant="secondary"
-            loading={demoPending}
-            disabled={isSubmitting}
-            onClick={() => void onDemo()}
-          >
-            {t('auth.tryDemo')}
-          </Button>
-          <p className="text-sm text-muted-foreground">
-            {t('auth.demoHint', { email: demoEmail })}
-          </p>
-        </div>
-      ) : null}
+      {demoEmail ? <DemoEntry email={demoEmail} disabled={isSubmitting} /> : null}
       <p className="text-sm text-muted-foreground">
         {t('auth.noAccount')}{' '}
         <Link href="/sign-up" className="text-foreground underline">
