@@ -1,6 +1,15 @@
 @import 'tailwindcss';
 @import '@org/ui/styles.css';
 
+/* Tailwind v4 borders default to currentColor; use the theme border token (as shadcn does). */
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border);
+  }
+}
+
 @theme inline {
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);

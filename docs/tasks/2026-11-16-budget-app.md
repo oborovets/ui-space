@@ -32,3 +32,9 @@
 - Seed: 152 deterministic transactions over 6 months; current month dining 114% (exceeded), transport 85% (warning).
 - Deviations: period filter optional with "All"; PeriodSelect controlled (no separate Apply); day totals per page.
 - Checks pass; list/filters/pagination verified via curl. Sheet, toasts and ConfirmDialog not yet run in a browser.
+- Commit: 7ec6e5e
+
+## 2026-11-16 — Browser check after step 3 (main session)
+- Verified at 375px: sign-in, bottom nav, add sheet, AmountField/DatePicker, save + limit toast, list grouped by day, delete via ConfirmDialog, language and theme switch.
+- Fixed: transaction save failed (server re-parsed client output with `note: null`; schema now nullable). Borders rendered `currentColor` (no base rule): added `border-color` base layer to both apps, documented in ui README/AGENTS (+ patch changeset).
+- Polish queued for later steps: toast covers bottom nav; en money shows "UAH" (use narrowSymbol); category names truncate early; `<title>` suffix not translated; stable order within a day.

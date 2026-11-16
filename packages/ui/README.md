@@ -17,9 +17,19 @@ In your global stylesheet (for example Next.js `app/globals.css`):
 ```css
 @import 'tailwindcss';
 @import '@org/ui/styles.css';
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border);
+  }
+}
 ```
 
-`styles.css` provides the theme tokens and tells Tailwind to scan the library's `dist` files.
+`styles.css` provides the theme tokens and tells Tailwind to scan the library's `dist` files. It ships no global
+base styles, so add the `border-color` base rule yourself: Tailwind v4 borders default to `currentColor`, and
+components such as `Card` rely on the theme border colour.
 
 Dark mode: add the `dark` class to `<html>` (or any ancestor). Override tokens by redefining the
 CSS variables after the import:

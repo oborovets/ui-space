@@ -21,6 +21,14 @@ for the component you are using.
 /* app/globals.css */
 @import 'tailwindcss';
 @import '@org/ui/styles.css';
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border);
+  }
+}
 ```
 
 - Dark mode: `dark` class on `<html>`. Theme: redefine CSS variables (shadcn names) after the import.
