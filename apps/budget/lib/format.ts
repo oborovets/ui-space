@@ -15,3 +15,23 @@ export function getInitials(name: string): string {
   const letters = parts.slice(0, 2).map((part) => Array.from(part)[0] ?? '');
   return letters.join('').toUpperCase();
 }
+
+export function formatDate(iso: string, locale: Locale, style: 'long' | 'short'): string {
+  const options: Intl.DateTimeFormatOptions =
+    style === 'long'
+      ? { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }
+      : { day: 'numeric', month: 'short', timeZone: 'UTC' };
+  return new Intl.DateTimeFormat(intlLocale[locale], options).format(new Date(`${iso}T00:00:00Z`));
+}
+
+export function formatMonth(
+  month: string,
+  locale: Locale,
+  style: 'long' | 'short' = 'long',
+): string {
+  return new Intl.DateTimeFormat(intlLocale[locale], {
+    month: style,
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(`${month}-01T00:00:00Z`));
+}

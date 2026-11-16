@@ -1,13 +1,12 @@
 'use client';
 
-import { Button } from '@org/ui';
 import { cn } from '@org/ui/utils';
-import { Plus } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 
 import { isActive, NAV_ITEMS } from '@/components/shell/nav-items';
+import { AddTransactionButton } from '@/components/transactions/add-transaction-button';
 
 export function SidebarNav() {
   const t = useTranslations();
@@ -19,9 +18,7 @@ export function SidebarNav() {
       className="fixed inset-y-0 left-0 hidden w-60 flex-col gap-2 border-r bg-background p-4 md:flex"
     >
       <p className="px-3 py-2 text-lg font-semibold">{t('common.appName')}</p>
-      <Button asChild startIcon={<Plus />}>
-        <Link href="/transactions">{t('nav.addTransaction')}</Link>
-      </Button>
+      <AddTransactionButton />
       <ul className="mt-2 flex flex-col gap-1">
         {NAV_ITEMS.map(({ href, labelKey, icon: Icon }) => {
           const active = isActive(pathname, href);

@@ -25,3 +25,10 @@
 - Settings: members (archive instead of delete when used, last-member guard), categories (custom + archive), limits (total + per category upsert), language radio, theme switcher, sign out; seed limits.
 - Deviations: no confirm for archiving (reversible); server errors in a mounted alert region; CategoryIcon via createElement (lint).
 - Checks pass; pages 200 with seeded data, locale cookie switches text. UI mutations not exercised yet → browser pass after step 3.
+- Commit: 520a5ef
+
+## 2026-11-16 — Step 3 implemented (developer)
+- Transactions: day-grouped list with day totals, URL filters (type/category/member/period) with chips, pagination (50), add/edit Sheet (bottom <768px, right ≥768px) from nav Add buttons, delete via ConfirmDialog, limit-crossing detection on save.
+- Seed: 152 deterministic transactions over 6 months; current month dining 114% (exceeded), transport 85% (warning).
+- Deviations: period filter optional with "All"; PeriodSelect controlled (no separate Apply); day totals per page.
+- Checks pass; list/filters/pagination verified via curl. Sheet, toasts and ConfirmDialog not yet run in a browser.

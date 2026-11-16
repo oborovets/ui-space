@@ -77,6 +77,7 @@ export const en = {
       active: 'Active filters',
     },
     dayTotal: 'Day total',
+    count: '{count, plural, one {# transaction} other {# transactions}}',
     pagination: { prev: 'Previous', next: 'Next', page: 'Page {page}' },
   },
   period: {
@@ -111,6 +112,7 @@ export const en = {
     edit: 'Edit category',
     archived: 'Archived',
     archiveTitle: 'Archive category?',
+    empty: 'No categories of this type',
     defaults: {
       groceries: 'Groceries',
       dining: 'Cafes & restaurants',

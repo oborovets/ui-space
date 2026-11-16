@@ -8,10 +8,12 @@ import { usePathname } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 
 import { isActive, NAV_ITEMS } from '@/components/shell/nav-items';
+import { useTransactionSheet } from '@/components/transactions/transaction-sheet-provider';
 
 export function BottomNav() {
   const t = useTranslations();
   const pathname = usePathname();
+  const { openCreate } = useTransactionSheet();
   const [dashboard, transactions, settings] = NAV_ITEMS;
   const items = [dashboard, transactions, null, settings];
 
@@ -25,10 +27,15 @@ export function BottomNav() {
           if (!item) {
             return (
               <li key="add" className="flex justify-center">
-                <Button asChild size="icon-lg" className="rounded-full">
-                  <Link href="/transactions" aria-label={t('nav.addTransaction')}>
-                    <Plus aria-hidden="true" />
-                  </Link>
+                <Button
+                  size="icon-lg"
+                  className="rounded-full"
+                  aria-label={t('nav.addTransaction')}
+                  onClick={() => {
+                    openCreate();
+                  }}
+                >
+                  <Plus aria-hidden="true" />
                 </Button>
               </li>
             );

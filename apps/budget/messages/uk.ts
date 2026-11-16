@@ -79,6 +79,8 @@ export const uk: typeof en = {
       active: 'Активні фільтри',
     },
     dayTotal: 'Підсумок дня',
+    count:
+      '{count, plural, one {# транзакція} few {# транзакції} many {# транзакцій} other {# транзакції}}',
     pagination: { prev: 'Назад', next: 'Далі', page: 'Сторінка {page}' },
   },
   period: {
@@ -113,6 +115,7 @@ export const uk: typeof en = {
     edit: 'Редагувати категорію',
     archived: 'В архіві',
     archiveTitle: 'Архівувати категорію?',
+    empty: 'Немає категорій цього типу',
     defaults: {
       groceries: 'Продукти',
       dining: 'Кафе та ресторани',
