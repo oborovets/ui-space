@@ -1,0 +1,13 @@
+# Local-only files that must never be uploaded by `vercel deploy`
+.env*
+!.env.example
+**/.env*
+!**/.env.example
+**/.pglite
+**/.next
+**/.turbo
+**/node_modules
+**/dist
+**/storybook-static
+**/*.log
+.vercel
