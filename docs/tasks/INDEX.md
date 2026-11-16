@@ -20,3 +20,4 @@
 - [x] 2026-11-16 Deploy apps/budget to Vercel (demo account) — done
 - [x] 2026-11-16 Rename monorepo to ui-space (trivial) — done
 - [x] 2026-11-16 Portfolio: apps catalog — done
+- [x] 2026-11-16 Portfolio intro text without library mention (trivial, redeployed) — done
