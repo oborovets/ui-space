@@ -1,6 +1,6 @@
 # Deploy apps/budget to Vercel (with a demo account)
 
-**Status:** in development
+**Status:** done
 **Request:** Deploy the budget app to Vercel. A demo account is needed for showing the app to people.
 
 ---
@@ -16,3 +16,17 @@
 - Sign-in "Try the demo" button + `signInDemoAction` behind `DEMO_ENABLED`; `scripts/build.mjs` runs `drizzle-kit migrate` only when `VERCEL_ENV=production`.
 - Base URL falls back to `https://$VERCEL_PROJECT_PRODUCTION_URL`; trustedOrigins include it. README "Deploying to Vercel".
 - Checks pass; locally: seed twice, cron 200/401/401, demo button rendered. Reset keeps the demo user, recreates members/limits/transactions.
+- Commit: 96583df
+
+## 2026-11-16 — Vercel project created (main session)
+- Project `family-budget` (scope orests-projects) via `vercel api` with rootDirectory `apps/budget`, framework nextjs; repo root linked (`.vercel/`, root `.env.local` OIDC token — both gitignored).
+- Production env: DEMO_ENABLED, DATABASE_POOL_MAX=1, ENABLE_EXPERIMENTAL_COREPACK=1, BETTER_AUTH_SECRET, CRON_SECRET (generated locally, never printed).
+- Waiting for the user to add Neon Postgres (Frankfurt) via Storage — needs terms acceptance.
+
+## 2026-11-16 — Deployed (main session)
+- User connected Neon via the Vercel site (DATABASE_URL present for Production/Preview). Added `.vercelignore` (no .env*, .pglite, build output) — 6dd96e3.
+- `vercel deploy --prod`: READY at https://family-budget-sigma-indol.vercel.app (fra1). Migrations ran in the build; first demo reset via cron route → 152 transactions; unauthenticated cron → 401.
+- Browser: dashboard with demo data, desktop sidebar renders.
+
+## 2026-11-16 — Done
+- Acceptance criteria met: yes. Branch not yet merged into main.
