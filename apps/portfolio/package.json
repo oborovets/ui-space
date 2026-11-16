@@ -15,6 +15,7 @@
   "dependencies": {
     "@org/ui": "workspace:*",
     "@org/ui-rhf": "workspace:*",
+    "lucide-react": "^1.73.0",
     "next": "16.4.6",
     "react": "catalog:",
     "react-dom": "catalog:",
