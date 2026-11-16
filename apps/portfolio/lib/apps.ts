@@ -1,4 +1,4 @@
-import { Wallet } from 'lucide-react';
+import { BriefcaseBusiness, Wallet } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 export type PortfolioApp = {
@@ -27,5 +27,16 @@ export const portfolioApps: readonly PortfolioApp[] = [
     status: 'live',
     stack: ['Next.js 16', 'Postgres', 'Drizzle', 'Better Auth', 'next-intl', 'PWA'],
     icon: Wallet,
+  },
+  {
+    slug: 'job-tracker',
+    name: 'Job Tracker',
+    description:
+      'Track job applications from wishlist to offer: a drag-and-drop kanban board by status, application timelines, and a dashboard with funnel, response rate and weekly activity charts.',
+    url: 'https://job-tracker-gamma-puce.vercel.app',
+    demoUrl: 'https://job-tracker-gamma-puce.vercel.app/sign-in',
+    status: 'live',
+    stack: ['Next.js 15', 'Postgres', 'Prisma', 'Auth.js', 'dnd-kit', 'Recharts'],
+    icon: BriefcaseBusiness,
   },
 ];

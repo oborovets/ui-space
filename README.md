@@ -72,10 +72,11 @@ Requires Node 24 (`nvm use`) and pnpm (see `packageManager`). A project-local `.
 
 Deployed apps (Vercel scope `orests-projects`, deployed with the Vercel CLI from the repo root):
 
-| App                          | Vercel project       | Production URL                               |
-| ---------------------------- | -------------------- | -------------------------------------------- |
-| `apps/portfolio` (all apps)  | `ui-space-portfolio` | https://ui-space-portfolio.vercel.app        |
-| `apps/budget` (demo account) | `family-budget`      | https://family-budget-sigma-indol.vercel.app |
+| App                                          | Vercel project       | Production URL                               |
+| -------------------------------------------- | -------------------- | -------------------------------------------- |
+| `apps/portfolio` (all apps)                  | `ui-space-portfolio` | https://ui-space-portfolio.vercel.app        |
+| `apps/budget` (demo account)                 | `family-budget`      | https://family-budget-sigma-indol.vercel.app |
+| Job Tracker (separate repo `../job-tracker`) | `job-tracker`        | https://job-tracker-gamma-puce.vercel.app    |
 
 The repo root is linked to `family-budget` (`.vercel/project.json`), so `vercel deploy --prod` deploys the budget app.
 To deploy another app without relinking, pass its project id (from `vercel project inspect <name>`):
