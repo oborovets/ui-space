@@ -685,6 +685,19 @@ safe to use in Server Components. The main entry (`@org/ui`) is a client bundle.
 import { cn } from '@org/ui/utils';
 ```
 
+## Using with coding agents
+
+The package ships `AGENTS.md`, a compact guide for coding agents (component catalog, how to choose,
+accessibility rules, forms). For Claude Code, copy the bundled skill into your app so the guide is loaded
+only for UI work:
+
+```bash
+mkdir -p .claude/skills && cp -R node_modules/@org/ui/agent-skill .claude/skills/org-ui
+```
+
+Then add one line to the app's `CLAUDE.md`: `UI: only @org/ui and @org/ui-rhf; see the org-ui skill.`
+Other agents can be pointed at `node_modules/@org/ui/AGENTS.md` directly.
+
 ## Development
 
 See the [root README](../../README.md) and [SPEC.md](../../SPEC.md).

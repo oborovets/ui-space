@@ -11,3 +11,4 @@
 - [x] 2026-11-15 @org/ui-rhf react-hook-form bindings — done
 - [x] 2026-11-15 Form fields wave 1 (Textarea, RadioGroup, Switch, Autocomplete) — done
 - [x] 2026-11-15 UI component library foundation + first components — done
+- [x] 2026-11-16 Agent usage guide for @org/ui — done
