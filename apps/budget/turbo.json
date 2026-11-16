@@ -3,7 +3,18 @@
   "extends": ["//"],
   "tasks": {
     "build": {
-      "env": ["DATABASE_URL", "BETTER_AUTH_SECRET", "BETTER_AUTH_URL", "APP_TIME_ZONE"],
+      "env": [
+        "DATABASE_URL",
+        "BETTER_AUTH_SECRET",
+        "BETTER_AUTH_URL",
+        "APP_TIME_ZONE",
+        "BETTER_AUTH_TRUSTED_ORIGINS",
+        "DATABASE_POOL_MAX",
+        "CRON_SECRET",
+        "DEMO_ENABLED",
+        "VERCEL_ENV",
+        "VERCEL_PROJECT_PRODUCTION_URL"
+      ],
       "inputs": ["$TURBO_DEFAULT$", ".env*"]
     }
   }

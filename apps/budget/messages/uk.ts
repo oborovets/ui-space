@@ -35,6 +35,9 @@ export const uk: typeof en = {
     haveAccount: 'Вже є обліковий запис?',
     invalidCredentials: 'Невірна пошта або пароль.',
     emailTaken: 'Обліковий запис із такою поштою вже існує.',
+    tryDemo: 'Спробувати демо',
+    demoHint: 'Демо-акаунт: {email}',
+    demoUnavailable: 'Демо недоступне.',
     noEmailVerificationNote: 'Пошта не підтверджується. Вкажіть адресу, до якої маєте доступ.',
   },
   dashboard: {

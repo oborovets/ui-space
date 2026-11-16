@@ -17,3 +17,4 @@
 - [x] 2026-11-16 Family budget app (apps/budget) — done
 - [x] 2026-11-16 Transaction row: category tile with member badge — done
 - [x] 2026-11-16 Budget: open the app from a phone on the LAN — done
+- [ ] 2026-11-16 Deploy apps/budget to Vercel (demo account) — in development

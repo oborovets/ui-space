@@ -14,7 +14,7 @@ function createAuth() {
   return betterAuth({
     secret: env.BETTER_AUTH_SECRET,
     baseURL: env.BETTER_AUTH_URL,
-    trustedOrigins: parseOriginList(env.BETTER_AUTH_TRUSTED_ORIGINS),
+    trustedOrigins: [...parseOriginList(env.BETTER_AUTH_TRUSTED_ORIGINS), env.BETTER_AUTH_URL],
     database: drizzleAdapter(getDb(), {
       provider: 'pg',
       schema: { user, session, account, verification },

@@ -10,11 +10,12 @@ import { useForm } from 'react-hook-form';
 import type { z } from 'zod';
 
 import { signInSchema } from '@/lib/schemas/auth';
-import { signInAction } from '@/server/actions/auth';
+import { signInAction, signInDemoAction } from '@/server/actions/auth';
 
-export function SignInForm({ next }: Readonly<{ next?: string }>) {
+export function SignInForm({ next, demoEmail }: Readonly<{ next?: string; demoEmail?: string }>) {
   const t = useTranslations();
   const [error, setError] = useState<string | null>(null);
+  const [demoPending, setDemoPending] = useState(false);
   const schema = useMemo(() => signInSchema((key) => t(key as 'common.save')), [t]);
   const {
     control,
@@ -29,6 +30,17 @@ export function SignInForm({ next }: Readonly<{ next?: string }>) {
     setError(null);
     const result = await signInAction({ ...values, next });
     if (!result.ok) setError(result.error);
+  }
+
+  async function onDemo() {
+    setError(null);
+    setDemoPending(true);
+    const result = await signInDemoAction();
+    // On success the action redirects; only a failure returns here.
+    if (!result.ok) {
+      setError(result.error);
+      setDemoPending(false);
+    }
   }
 
   return (
@@ -66,6 +78,22 @@ export function SignInForm({ next }: Readonly<{ next?: string }>) {
       <Button type="submit" loading={isSubmitting}>
         {t('auth.signIn')}
       </Button>
+      {demoEmail ? (
+        <div className="flex flex-col gap-2">
+          <Button
+            type="button"
+            variant="secondary"
+            loading={demoPending}
+            disabled={isSubmitting}
+            onClick={() => void onDemo()}
+          >
+            {t('auth.tryDemo')}
+          </Button>
+          <p className="text-sm text-muted-foreground">
+            {t('auth.demoHint', { email: demoEmail })}
+          </p>
+        </div>
+      ) : null}
       <p className="text-sm text-muted-foreground">
         {t('auth.noAccount')}{' '}
         <Link href="/sign-up" className="text-foreground underline">

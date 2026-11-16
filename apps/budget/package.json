@@ -13,7 +13,7 @@
     "db:migrate": "drizzle-kit migrate",
     "db:seed": "tsx --env-file-if-exists=.env.local scripts/seed.ts",
     "db:studio": "drizzle-kit studio",
-    "build": "next build",
+    "build": "node scripts/build.mjs",
     "start": "next start --port 3001",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint . --max-warnings 0"

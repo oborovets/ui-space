@@ -7,6 +7,8 @@ import { redirect } from 'next/navigation';
 import type { ActionResult } from '@/lib/action-result';
 import { signInSchema, signUpSchema } from '@/lib/schemas/auth';
 import { getAuth } from '@/server/auth';
+import { DEMO_EMAIL, DEMO_PASSWORD } from '@/server/db/demo';
+import { isDemoEnabled } from '@/server/env';
 
 function safeNext(next: string | undefined): string {
   if (next?.startsWith('/') && !next.startsWith('//') && !next.startsWith('/\\')) return next;
@@ -44,6 +46,21 @@ export async function signInAction(input: unknown): Promise<ActionResult> {
     return { ok: false, error: 'errors.generic' };
   }
   redirect(safeNext(next));
+}
+
+export async function signInDemoAction(): Promise<ActionResult> {
+  if (!isDemoEnabled()) return { ok: false, error: 'auth.demoUnavailable' };
+
+  try {
+    await getAuth().api.signInEmail({
+      body: { email: DEMO_EMAIL, password: DEMO_PASSWORD },
+      headers: await headers(),
+    });
+  } catch (error) {
+    if (error instanceof APIError) return { ok: false, error: 'auth.demoUnavailable' };
+    return { ok: false, error: 'errors.generic' };
+  }
+  redirect('/dashboard');
 }
 
 export async function signOutAction(): Promise<void> {

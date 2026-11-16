@@ -36,7 +36,8 @@ environment mode does not hide them.
 | ------------------- | ----------- |
 | `demo@budget.local` | `demo12345` |
 
-Re-running `pnpm db:seed` recreates the demo account with fresh data. Sign up creates a new family
+Re-running `pnpm db:seed` resets the demo family's members, limits and transactions with fresh data
+(the logic lives in `server/db/demo.ts`, shared with the cron route below). Sign up creates a new family
 with one member (your name) and the 21 default categories.
 
 ## Scripts
@@ -50,21 +51,23 @@ with one member (your name) and the 21 default categories.
 | `pnpm db:migrate`              | Apply migrations (needs the database running)                    |
 | `pnpm db:seed`                 | Seed the demo data                                               |
 | `pnpm db:studio`               | Drizzle Studio                                                   |
-| `pnpm build` / `pnpm start`    | Production build and server (port 3001)                          |
+| `pnpm build` / `pnpm start`    | Production build (`scripts/build.mjs`) and server (port 3001)    |
 | `pnpm typecheck` / `pnpm lint` | Checks                                                           |
 
 `next build` does not need a database or secrets: they are read lazily on first use.
 
 ## Environment
 
-| Variable                      | Purpose                                                      |
-| ----------------------------- | ------------------------------------------------------------ |
-| `DATABASE_URL`                | Postgres connection string                                   |
-| `DATABASE_POOL_MAX`           | Pool size: `1` with `pglite-server`, `10` for real Postgres  |
-| `BETTER_AUTH_SECRET`          | Session signing secret                                       |
-| `BETTER_AUTH_URL`             | Public base URL of the app                                   |
-| `BETTER_AUTH_TRUSTED_ORIGINS` | Extra origins allowed to sign in, comma-separated (optional) |
-| `APP_TIME_ZONE`               | Time zone for "today" on the server (default `Europe/Kyiv`)  |
+| Variable                      | Purpose                                                                                                     |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`                | Postgres connection string                                                                                  |
+| `DATABASE_POOL_MAX`           | Pool size: `1` with `pglite-server`, `10` for real Postgres                                                 |
+| `BETTER_AUTH_SECRET`          | Session signing secret                                                                                      |
+| `BETTER_AUTH_URL`             | Public base URL (default: `https://$VERCEL_PROJECT_PRODUCTION_URL` on Vercel, else `http://localhost:3001`) |
+| `BETTER_AUTH_TRUSTED_ORIGINS` | Extra origins allowed to sign in, comma-separated (optional)                                                |
+| `APP_TIME_ZONE`               | Time zone for "today" on the server (default `Europe/Kyiv`)                                                 |
+| `DEMO_ENABLED`                | `true` shows "Try the demo" on the sign-in page (default off)                                               |
+| `CRON_SECRET`                 | Bearer token for `/api/cron/*`; the routes return 404 if unset                                              |
 
 ## Opening the app from a phone (same Wi-Fi)
 
@@ -87,6 +90,42 @@ Postgres only means changing the environment:
 3. Run `pnpm db:migrate` against it, and use `pnpm dev:next` instead of `pnpm dev`.
 
 Set `BETTER_AUTH_URL` to the deployed URL and use a strong `BETTER_AUTH_SECRET`.
+
+## Deploying to Vercel
+
+1. Import the repo in Vercel and set the project's **Root Directory** to `apps/budget`. `vercel.json`
+   there pins the region (`fra1`) and registers the cron job.
+2. Add **Neon** from the Vercel Marketplace (Storage tab) and connect it to the project. The
+   integration injects `DATABASE_URL` (pooled; it also adds `DATABASE_URL_UNPOOLED` and `POSTGRES_*`
+   aliases). If your integration only provides other names, create `DATABASE_URL` yourself and point it
+   at the pooled connection string. `sslmode=require` in the URL works with postgres.js and drizzle-kit.
+3. Set these environment variables (Production):
+
+   | Variable             | Value                                                                                             |
+   | -------------------- | ------------------------------------------------------------------------------------------------- |
+   | `BETTER_AUTH_SECRET` | `openssl rand -base64 32`                                                                         |
+   | `DATABASE_POOL_MAX`  | `1` to `3` for the Neon pooled URL (each serverless instance has its own pool; default `1`)       |
+   | `CRON_SECRET`        | a long random string; Vercel sends it as `Authorization: Bearer ...`                              |
+   | `DEMO_ENABLED`       | `true`                                                                                            |
+   | `BETTER_AUTH_URL`    | optional; defaults to `https://$VERCEL_PROJECT_PRODUCTION_URL`. Set it when using a custom domain |
+
+   `BETTER_AUTH_TRUSTED_ORIGINS` and `APP_TIME_ZONE` are optional.
+
+4. **Migrations** run automatically: `pnpm build` runs `scripts/build.mjs`, which applies
+   `drizzle-kit migrate` when `VERCEL_ENV=production` and then `next build`. Preview and local builds
+   skip migrations and need no database.
+5. **Demo reset:** the cron job calls `GET /api/cron/reset-demo` daily at 03:00 UTC, which recreates the
+   demo family's members, limits and transactions (no other family is touched). After the first deploy
+   run it once to create the demo account:
+
+   ```bash
+   curl -H "Authorization: Bearer $CRON_SECRET" https://<your-domain>/api/cron/reset-demo
+   # {"ok":true,"transactions":NNN}
+   ```
+
+6. **pnpm version:** the root `package.json` pins `packageManager: pnpm@12.18.0`. Vercel picks pnpm from
+   the lockfile and may install a different major than the pinned one; to honour `packageManager`, set
+   `ENABLE_EXPERIMENTAL_COREPACK=1` in the project's environment variables.
 
 ## Notes
 

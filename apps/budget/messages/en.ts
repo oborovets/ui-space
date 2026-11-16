@@ -33,6 +33,9 @@ export const en = {
     haveAccount: 'Already have an account?',
     invalidCredentials: 'Invalid email or password.',
     emailTaken: 'An account with this email already exists.',
+    tryDemo: 'Try the demo',
+    demoHint: 'Demo account: {email}',
+    demoUnavailable: 'The demo is not available.',
     noEmailVerificationNote: 'Your email is not verified. Use an address you can access.',
   },
   dashboard: {
