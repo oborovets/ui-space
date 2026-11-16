@@ -21,6 +21,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          filter: blob:none
       - uses: pnpm/action-setup@v6
         with:
           cache: true
@@ -28,11 +29,11 @@ jobs:
         with:
           node-version-file: .nvmrc
       - run: pnpm install --frozen-lockfile
-      - run: pnpm typecheck
-      - run: pnpm lint
+      - name: Typecheck, lint, build, check packages
+        env:
+          TURBO_SCM_BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
+        run: pnpm turbo run typecheck lint lint:root build check:package ${{ github.event_name == 'pull_request' && '--affected' || '' }}
       - run: pnpm format:check
-      - run: pnpm build
-      - run: pnpm check:package
       - name: Require a changeset
         if: github.event_name == 'pull_request' && github.head_ref != 'changeset-release/main'
         env:

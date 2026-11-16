@@ -31,7 +31,8 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "check:package": "publint && attw --pack . --profile esm-only --exclude-entrypoints ./styles.css",
-    "check:stories": "vitest run"
+    "check:stories": "vitest run",
+    "lint": "eslint . --max-warnings 0"
   },
   "dependencies": {
     "@tanstack/react-table": "^9.3.1",

@@ -5,3 +5,6 @@ CHANGELOG.md
 .claude
 docs/tasks
 CLAUDE.md
+.next
+.turbo
+next-env.d.ts

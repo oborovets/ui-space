@@ -21,6 +21,7 @@
 | Node / pnpm | Node 24 (`.nvmrc`), pnpm workspace     | `engines`: `^22.18 \|\| >=24.11`             |
 | Tables      | `@tanstack/react-table` v9             | headless; DataTable owns a fixed feature set |
 | Toasts      | `sonner` 2                             | wrapped as `Toaster`; `toast` re-exported    |
+| Monorepo    | Turborepo 2                            | task graph, cache, `--affected`              |
 
 Pins and reasoning:
 
@@ -202,3 +203,12 @@ Form controls (TextField, Textarea, Select, Autocomplete, Checkbox, RadioGroup, 
   `tsconfig.build.json` has no `paths`, so `@org/ui` stays external in the bundle.
 - **Storybook**: `pnpm storybook:rhf` on port 6007; `@org/ui` is aliased to ui source.
 - **Adding a binding**: 1) create `src/components/form-<name>.tsx` following an existing binding; 2) export it and its props type from `src/index.ts`; 3) add it to the `Examples/ReactHookForm` stories; 4) update the mapping table here, the README and a changeset; 5) run the checks from section 10.
+
+## 14. Apps
+
+- Apps live in `apps/*`, are `private`, are not versioned or released by Changesets and need no changeset (`pnpm changeset --empty` if CI asks for one).
+- Apps import only public entry points: `@org/ui`, `@org/ui/utils`, `@org/ui/styles.css`, `@org/ui-rhf`. No deep imports into `src/` or `dist/`.
+- No tsconfig `paths` to library source in apps. Next/Turbopack would bundle the source without the `'use client'` banner added by the build and break Server Component pages. Apps consume the built `dist` (typecheck, lint and dev depend on `^build`).
+- Same ESLint rules as the libraries. Default exports are allowed only in Next file conventions (`page`, `layout`, `not-found`, `error`, …) and config files.
+- Tailwind setup follows `packages/ui/AGENTS.md` ("Setup").
+- Each app is deployed as its own Vercel project (see README).

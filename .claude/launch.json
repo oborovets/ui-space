@@ -32,6 +32,17 @@
         "packages/ui-rhf/.storybook"
       ],
       "port": 6007
+    },
+    {
+      "name": "portfolio",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "turbo",
+        "run",
+        "dev",
+        "--filter=portfolio..."
+      ],
+      "port": 3000
     }
   ]
 }

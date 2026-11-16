@@ -1,4 +1,5 @@
 import js from '@eslint/js';
+import nextPlugin from '@next/eslint-plugin-next';
 import prettier from 'eslint-config-prettier';
 import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript';
 import { flatConfigs as importXConfigs } from 'eslint-plugin-import-x';
@@ -9,7 +10,16 @@ import { configs as storybookConfigs } from 'eslint-plugin-storybook';
 import tseslint, { configs as tsConfigs } from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['**/dist', '**/storybook-static', '**/node_modules', '!**/.storybook'] },
+  {
+    ignores: [
+      '**/dist',
+      '**/storybook-static',
+      '**/node_modules',
+      '**/.next',
+      '**/next-env.d.ts',
+      '!**/.storybook',
+    ],
+  },
   js.configs.recommended,
   tsConfigs.strictTypeChecked,
   tsConfigs.stylisticTypeChecked,
@@ -63,8 +73,22 @@ export default tseslint.config(
     },
   },
   {
-    files: ['**/*.stories.tsx', '**/.storybook/**', '**/*.config.{ts,js}'],
+    files: ['**/*.stories.tsx', '**/.storybook/**', '**/*.config.{ts,js,mjs}'],
     rules: { 'import-x/no-default-export': 'off' },
+  },
+  {
+    files: [
+      'apps/*/app/**/{page,layout,not-found,error,global-error,loading,template,default}.tsx',
+    ],
+    rules: { 'import-x/no-default-export': 'off' },
+  },
+  {
+    files: ['apps/**/*.{ts,tsx}'],
+    plugins: { '@next/next': nextPlugin },
+    settings: { next: { rootDir: `${import.meta.dirname}/apps/*/` } },
+    // The plugin is CJS, so `configs` is not available as a named ESM import.
+    // eslint-disable-next-line import-x/no-named-as-default-member
+    rules: { ...nextPlugin.configs['core-web-vitals'].rules },
   },
   prettier,
 );

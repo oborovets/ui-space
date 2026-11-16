@@ -8,5 +8,9 @@
   "ignore": [],
   "fixed": [["@org/ui", "@org/ui-rhf"]],
   "linked": [],
-  "updateInternalDependencies": "patch"
+  "updateInternalDependencies": "patch",
+  "privatePackages": {
+    "version": false,
+    "tag": false
+  }
 }

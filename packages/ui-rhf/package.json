@@ -22,7 +22,8 @@
     "storybook": "storybook dev -p 6007",
     "build-storybook": "storybook build",
     "check:package": "publint && attw --pack . --profile esm-only",
-    "check:stories": "vitest run"
+    "check:stories": "vitest run",
+    "lint": "eslint . --max-warnings 0"
   },
   "peerDependencies": {
     "@org/ui": "workspace:^",

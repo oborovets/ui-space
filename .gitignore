@@ -5,3 +5,7 @@ storybook-static
 .DS_Store
 .claude/settings.local.json
 __screenshots__
+.next
+.turbo
+.vercel
+next-env.d.ts
