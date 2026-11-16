@@ -10,9 +10,10 @@ import { parseTheme, THEME_COOKIE, THEME_SCRIPT } from '@/lib/theme';
 
 import './globals.css';
 
-export const metadata: Metadata = {
-  title: { default: 'Family Budget', template: '%s · Family Budget' },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const appName = (await getTranslations('common'))('appName');
+  return { title: { default: appName, template: `%s · ${appName}` } };
+}
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -40,6 +41,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           <ThemeSync />
           <Toaster
             containerAriaLabel={t('toasterLabel')}
+            mobileOffset={{ bottom: 'calc(5.5rem + env(safe-area-inset-bottom))' }}
             toastOptions={{ closeButtonAriaLabel: t('closeLabel') }}
           />
         </NextIntlClientProvider>

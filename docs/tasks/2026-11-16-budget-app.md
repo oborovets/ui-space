@@ -38,3 +38,8 @@
 - Verified at 375px: sign-in, bottom nav, add sheet, AmountField/DatePicker, save + limit toast, list grouped by day, delete via ConfirmDialog, language and theme switch.
 - Fixed: transaction save failed (server re-parsed client output with `note: null`; schema now nullable). Borders rendered `currentColor` (no base rule): added `border-color` base layer to both apps, documented in ui README/AGENTS (+ patch changeset).
 - Polish queued for later steps: toast covers bottom nav; en money shows "UAH" (use narrowSymbol); category names truncate early; `<title>` suffix not translated; stable order within a day.
+
+## 2026-11-16 — Step 4 implemented (developer) + browser check
+- Dashboard: URL period filter, 4 KPI cards, donut (with visible list), income/expense bars, by-member bars, balance area (sr-only tables), limit Alerts + progress rows, recent list, EmptyState.
+- Polish: toast offset above bottom nav, `narrowSymbol` currency, 2-line category names, stable `id` tiebreaker, translated title suffix; lint fix in my note transform.
+- Browser at 375px: KPIs, alerts (dining 114%, transport 85%) and all 4 charts render. Minor left for step 5: balance KPI wraps "₴" to a new line; chart tooltip label and value touch.

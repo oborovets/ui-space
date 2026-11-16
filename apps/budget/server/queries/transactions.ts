@@ -100,7 +100,7 @@ export async function listTransactions(
       .innerJoin(categories, eq(categories.id, transactions.categoryId))
       .innerJoin(members, eq(members.id, transactions.memberId))
       .where(where)
-      .orderBy(desc(transactions.occurredOn), desc(transactions.createdAt))
+      .orderBy(desc(transactions.occurredOn), desc(transactions.createdAt), desc(transactions.id))
       .limit(pageSize)
       .offset((page - 1) * pageSize),
     db

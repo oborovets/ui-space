@@ -45,6 +45,9 @@ export const uk: typeof en = {
     charts: {
       byCategory: 'Витрати за категоріями',
       byCategoryDesc: 'Частка кожної категорії витрат за вибраний період',
+      incomeVsExpenseDesc: 'Доходи та витрати по місяцях за останні шість місяців',
+      byMemberDesc: 'Сума витрат кожного учасника за вибраний період',
+      balanceOverTimeDesc: 'Баланс за кожен день вибраного періоду',
       incomeVsExpense: 'Доходи та витрати',
       byMember: 'Витрати за учасниками',
       balanceOverTime: 'Баланс у часі',

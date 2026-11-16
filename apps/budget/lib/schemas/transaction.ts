@@ -17,7 +17,7 @@ export function transactionSchema(msg: Msg = identity) {
       .max(200, msg('validation.noteTooLong'))
       // Nullable so the server can re-parse the client's parsed output (note: null).
       .nullable()
-      .transform((value) => value || null),
+      .transform((value) => (value === null || value === '' ? null : value)),
   });
 }
 

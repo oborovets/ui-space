@@ -43,6 +43,9 @@ export const en = {
     charts: {
       byCategory: 'Expenses by category',
       byCategoryDesc: 'Share of each expense category in the selected period',
+      incomeVsExpenseDesc: 'Monthly income and expenses for the last six months',
+      byMemberDesc: 'Total expenses of each family member in the selected period',
+      balanceOverTimeDesc: 'Running balance for each day of the selected period',
       incomeVsExpense: 'Income vs expenses',
       byMember: 'Expenses by member',
       balanceOverTime: 'Balance over time',

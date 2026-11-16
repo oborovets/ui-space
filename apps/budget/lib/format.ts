@@ -7,6 +7,17 @@ export function formatMoney(minor: number, locale: Locale): string {
   return new Intl.NumberFormat(intlLocale[locale], {
     style: 'currency',
     currency: CURRENCY,
+    currencyDisplay: 'narrowSymbol',
+  }).format(minor / 100);
+}
+
+export function formatMoneyCompact(minor: number, locale: Locale): string {
+  return new Intl.NumberFormat(intlLocale[locale], {
+    style: 'currency',
+    currency: CURRENCY,
+    currencyDisplay: 'narrowSymbol',
+    notation: 'compact',
+    maximumFractionDigits: 1,
   }).format(minor / 100);
 }
 
@@ -34,4 +45,12 @@ export function formatMonth(
     year: 'numeric',
     timeZone: 'UTC',
   }).format(new Date(`${month}-01T00:00:00Z`));
+}
+
+/** `ratio` is 0..1. */
+export function formatPercent(ratio: number, locale: Locale): string {
+  return new Intl.NumberFormat(intlLocale[locale], {
+    style: 'percent',
+    maximumFractionDigits: 0,
+  }).format(ratio);
 }
