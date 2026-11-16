@@ -16,3 +16,4 @@
 - [x] 2026-11-16 Library wave 5: Chart, DatePicker, AmountField, Sheet — done
 - [x] 2026-11-16 Family budget app (apps/budget) — done
 - [x] 2026-11-16 Transaction row: category tile with member badge — done
+- [x] 2026-11-16 Budget: open the app from a phone on the LAN — done

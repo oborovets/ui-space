@@ -7,13 +7,14 @@ import { nextCookies } from 'better-auth/next-js';
 import { getDb } from '@/server/db';
 import { bootstrapFamily } from '@/server/db/bootstrap';
 import { account, session, user, verification } from '@/server/db/schema';
-import { getEnv } from '@/server/env';
+import { getEnv, parseOriginList } from '@/server/env';
 
 function createAuth() {
   const env = getEnv();
   return betterAuth({
     secret: env.BETTER_AUTH_SECRET,
     baseURL: env.BETTER_AUTH_URL,
+    trustedOrigins: parseOriginList(env.BETTER_AUTH_TRUSTED_ORIGINS),
     database: drizzleAdapter(getDb(), {
       provider: 'pg',
       schema: { user, session, account, verification },

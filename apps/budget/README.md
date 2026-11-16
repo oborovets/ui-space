@@ -57,13 +57,25 @@ with one member (your name) and the 21 default categories.
 
 ## Environment
 
-| Variable             | Purpose                                                     |
-| -------------------- | ----------------------------------------------------------- |
-| `DATABASE_URL`       | Postgres connection string                                  |
-| `DATABASE_POOL_MAX`  | Pool size: `1` with `pglite-server`, `10` for real Postgres |
-| `BETTER_AUTH_SECRET` | Session signing secret                                      |
-| `BETTER_AUTH_URL`    | Public base URL of the app                                  |
-| `APP_TIME_ZONE`      | Time zone for "today" on the server (default `Europe/Kyiv`) |
+| Variable                      | Purpose                                                      |
+| ----------------------------- | ------------------------------------------------------------ |
+| `DATABASE_URL`                | Postgres connection string                                   |
+| `DATABASE_POOL_MAX`           | Pool size: `1` with `pglite-server`, `10` for real Postgres  |
+| `BETTER_AUTH_SECRET`          | Session signing secret                                       |
+| `BETTER_AUTH_URL`             | Public base URL of the app                                   |
+| `BETTER_AUTH_TRUSTED_ORIGINS` | Extra origins allowed to sign in, comma-separated (optional) |
+| `APP_TIME_ZONE`               | Time zone for "today" on the server (default `Europe/Kyiv`)  |
+
+## Opening the app from a phone (same Wi-Fi)
+
+1. Find the Mac's LAN IP: `ipconfig getifaddr en0` (for example `192.168.0.104`).
+2. Add it to `.env.local`: `BETTER_AUTH_TRUSTED_ORIGINS=http://192.168.0.104:3001`.
+   This lets Better Auth accept sign-in from that origin and lets `next dev` serve its assets there
+   (`allowedDevOrigins`).
+3. Restart `pnpm dev` and open `http://192.168.0.104:3001` on the phone. Allow incoming connections for
+   `node` if macOS asks.
+
+Installing as a PWA needs HTTPS, so it does not work over a plain LAN IP.
 
 ## Switching to Neon or Supabase
 

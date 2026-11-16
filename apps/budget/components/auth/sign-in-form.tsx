@@ -33,6 +33,8 @@ export function SignInForm({ next }: Readonly<{ next?: string }>) {
 
   return (
     <form
+      // POST so credentials never land in the URL if JS has not loaded.
+      method="post"
       noValidate
       className="flex flex-col gap-4"
       onSubmit={(event) => void handleSubmit(onSubmit)(event)}
